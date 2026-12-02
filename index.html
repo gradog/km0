@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 /* Mapa a pantalla completa; barra flotante arriba; panel de carrera anclado abajo (como un reloj de running sobre el plano). */
 :root{
@@ -375,6 +376,8 @@ body.recording .me-dot::after{content:"";position:absolute;inset:-9px;border-rad
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet/leaflet-maplibre-gl.js"></script>
 <script>
 (() => {
 'use strict';
@@ -462,8 +465,17 @@ L.control.attribution({ position:'topright', prefix:false }).addTo(map);
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && darkMQ.matches);
 let tiles = null;
+let vector = null;
 function setTiles(){
-  /* Mapa de OpenStreetMap: no necesita clave. En modo oscuro se oscurece con un filtro. */
+  /* Mapa vectorial de OpenFreeMap (sin clave). Si no carga, mapa clásico de OpenStreetMap. */
+  const style = `https://tiles.openfreemap.org/styles/${isDark() ? 'dark' : 'liberty'}`;
+  if(!tiles && L.maplibreGL && window.maplibregl){
+    try{
+      if(vector){ vector.getMaplibreMap().setStyle(style); return; }
+      vector = L.maplibreGL({ style, attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+      return;
+    }catch(e){ vector = null; }
+  }
   document.body.classList.toggle('dark-map', isDark());
   if(tiles) return;
   tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19,
