@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Km 0">
+<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+<title>Kilómetro Cero</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* Mapa a pantalla completa; barra flotante arriba; panel de carrera anclado abajo (como un reloj de running sobre el plano). */
+:root{
+  --paper:#F4F5F7;
+  --surface:#FFFFFF;
+  --surface-2:#EEF0F4;
+  --ink:#14161B;
+  --muted:#5B6170;
+  --line:#DCE0E7;
+  --accent:#D7261E;
+  --accent-ink:#FFFFFF;
+  --loc:#1B66F5;
+  --route:#3A3F4C;
+  --track:#D7261E;
+  --good:#1E8E4E;
+  --warn:#B7791F;
+  --bad:#C2321F;
+  --shadow:0 10px 30px rgba(20,22,27,.16),0 2px 6px rgba(20,22,27,.08);
+  --f-num:"Barlow Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-ui:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --top-h:64px;
+  --panel-h:260px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1014; --surface:#171A21; --surface-2:#20242D; --ink:#ECEEF2; --muted:#9BA2B0; --line:#2B303B;
+    --accent:#FF4136; --accent-ink:#FFFFFF; --loc:#5B9BFF; --route:#C3C9D6; --track:#FF4136;
+    --good:#3CC27A; --warn:#E5A93B; --bad:#FF6A55;
+    --shadow:0 10px 30px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1014; --surface:#171A21; --surface-2:#20242D; --ink:#ECEEF2; --muted:#9BA2B0; --line:#2B303B;
+  --accent:#FF4136; --accent-ink:#FFFFFF; --loc:#5B9BFF; --route:#C3C9D6; --track:#FF4136;
+  --good:#3CC27A; --warn:#E5A93B; --bad:#FF6A55;
+  --shadow:0 10px 30px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.4 var(--f-ui);-webkit-tap-highlight-color:transparent;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--loc);outline-offset:2px}
+[hidden]{display:none!important}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+
+#map{position:fixed;inset:0;z-index:0;background:var(--paper)}
+.leaflet-container{background:var(--paper);font-family:var(--f-ui)}
+.leaflet-top{top:calc(var(--top-h) + 4px)}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--muted)!important;font-size:10px;border-radius:6px 0 0 6px}
+.leaflet-control-attribution a{color:var(--muted)!important}
+
+/* Barra superior */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:700;display:flex;align-items:center;gap:8px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:6px;
+  padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:14px;padding:6px 12px 6px 6px;box-shadow:var(--shadow)}
+.plaque{display:grid;place-items:center;line-height:.85;background:var(--ink);color:var(--paper);border-radius:9px;padding:5px 7px 4px;box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px var(--paper)}
+.plaque b{font-family:var(--f-num);font-weight:700;font-size:10px;letter-spacing:.12em}
+.plaque i{font-style:normal;font-family:var(--f-num);font-weight:700;font-size:19px}
+.brand-name{font-family:var(--f-num);font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.spacer{flex:1}
+.iconbtn{width:44px;height:44px;flex:none;border-radius:14px;border:0;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center}
+.iconbtn svg{width:22px;height:22px}
+.iconbtn[aria-pressed="false"] .on{display:none}
+.iconbtn[aria-pressed="true"] .off{display:none}
+@media (max-width:420px){.brand-name{display:none}.brand{padding-right:6px}}
+
+/* Botones flotantes del mapa */
+.fabs{position:fixed;z-index:650;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--panel-h) + 12px);display:grid;gap:10px;transition:bottom .2s}
+.fab{width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);display:grid;place-items:center}
+.fab svg{width:22px;height:22px}
+.fab.following{color:var(--loc)}
+.viewing{position:fixed;z-index:650;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(var(--panel-h) + 12px);display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:999px;box-shadow:var(--shadow);padding:6px 6px 6px 14px;font-weight:500;font-size:14px;max-width:calc(100% - 100px)}
+.viewing span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewing button{border:0;background:var(--surface-2);width:30px;height:30px;border-radius:50%;flex:none}
+
+/* Panel de carrera */
+.panel{position:fixed;left:0;right:0;bottom:0;z-index:600;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:var(--shadow);
+  padding-top:8px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:12px}
+@media (min-width:720px){.panel{left:16px;right:auto;bottom:16px;width:420px;border-radius:22px;padding-bottom:16px}}
+.grab{justify-self:center;width:64px;height:20px;border:0;background:transparent;display:grid;place-items:center;margin-bottom:-6px}
+.grab::before{content:"";width:40px;height:5px;border-radius:3px;background:var(--line)}
+.panel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.pill.good .dot{background:var(--good)} .pill.warn .dot{background:var(--warn)} .pill.bad .dot{background:var(--bad)}
+.pill.rec{color:var(--accent)} .pill.rec .dot{background:var(--accent);animation:pulse 1.2s infinite}
+.pill.pause .dot{background:var(--warn)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hero .dist{display:flex;align-items:baseline;gap:6px;min-width:0}
+.big{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(58px,17vw,80px);line-height:.85;letter-spacing:-.01em}
+.unit{font-family:var(--f-num);font-weight:600;font-size:20px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hero .time{text-align:right}
+.mid{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:600;font-size:clamp(34px,10vw,44px);line-height:.9}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:10px}
+.stat{display:grid;gap:2px;padding:0 8px;border-left:1px solid var(--line);min-width:0}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .val{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:600;font-size:26px;line-height:1}
+.stat .val small{font-size:14px;color:var(--muted);font-weight:500;margin-left:2px}
+.routebar{display:grid;gap:6px;background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.routebar .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;min-width:0}
+.routebar .rname{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.routebar .rinfo{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:600;font-size:17px;white-space:nowrap}
+.routebar .rinfo.off{color:var(--bad)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--route);border-radius:3px;transition:width .4s}
+.panel.compact .stats,.panel.compact .routebar{display:none}
+.controls{display:flex;gap:10px}
+.btn{flex:1;height:58px;border-radius:16px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-num);font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.btn svg{width:22px;height:22px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.soft{background:var(--surface-2);color:var(--ink)}
+.btn.danger{background:transparent;color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
+.btn.sm{height:46px;font-size:17px;border-radius:13px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.confirm{background:var(--bad);color:#fff;box-shadow:none}
+
+/* Hojas (rutas, historial, resumen, ayuda) */
+.scrim{position:fixed;inset:0;z-index:800;background:rgba(10,12,16,.45)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:810;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:var(--shadow);max-height:84vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  padding-top:16px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px;-webkit-user-select:text;user-select:text}
+@media (min-width:720px){.sheet{left:50%;right:auto;width:520px;transform:translateX(-50%);bottom:16px;border-radius:22px}}
+.sheet header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet h2{margin:0;font-family:var(--f-num);font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
+.sheet h3{margin:4px 0 0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.close{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface-2);display:grid;place-items:center;flex:none}
+.close svg{width:18px;height:18px}
+.list{display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--surface-2);min-width:0}
+.item.active{box-shadow:inset 0 0 0 2px var(--route)}
+.item .body{flex:1;min-width:0;display:grid;gap:2px}
+.item .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .s{font-size:13px;color:var(--muted)}
+.item .k{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:700;font-size:22px;white-space:nowrap}
+.item .acts{display:flex;gap:6px;flex:none}
+.chip{height:34px;padding:0 12px;border-radius:10px;border:0;background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap}
+.chip.del{color:var(--bad)}
+.chip.confirm{background:var(--bad);color:#fff}
+.empty{color:var(--muted);padding:6px 2px;max-width:60ch}
+.note{font-size:13px;color:var(--muted);max-width:62ch;margin:0}
+.help{margin:0;padding-left:18px;display:grid;gap:10px;max-width:62ch}
+.help b{font-weight:600}
+.sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sumgrid .stat{border:0;padding:12px;background:var(--surface-2);border-radius:12px}
+.splits{display:grid;gap:4px}
+.split{display:grid;grid-template-columns:54px 1fr 56px;align-items:center;gap:10px;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:18px;font-weight:600}
+.split .lab{color:var(--muted)}
+.split .sbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.split .sbar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.split .v{text-align:right}
+.actions{display:grid;gap:8px}
+.actions .row{display:flex;gap:8px}
+
+/* Modo crear ruta */
+.planner{position:fixed;left:0;right:0;bottom:0;z-index:600;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:var(--shadow);display:grid;gap:10px;
+  padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){.planner{left:16px;right:auto;bottom:16px;width:420px;border-radius:22px}}
+.planner .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.planner .pd{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:700;font-size:40px;line-height:.9}
+.planner .hint{color:var(--muted);font-size:14px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.toggle input{width:20px;height:20px;accent-color:var(--accent)}
+.field{width:100%;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font:inherit;font-size:17px}
+.field:focus{border-color:var(--loc);outline:none}
+body.planning .panel,body.planning .fabs .hide-plan{display:none}
+
+/* Punto de ubicación */
+.me{pointer-events:none}
+.me-dot{position:relative;display:block;width:22px;height:22px;border-radius:50%;background:var(--loc);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.35)}
+body.recording .me-dot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--loc);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-family:var(--f-num);font-weight:700;font-size:13px;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin.start{background:var(--good)} .pin.end{background:var(--ink);color:var(--paper)}
+
+.toast{position:fixed;z-index:900;left:50%;top:calc(var(--top-h) + 8px);transform:translateX(-50%);max-width:min(92vw,460px);background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:12px;box-shadow:var(--shadow);font-size:14px;font-weight:500;text-align:center}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Mapa"></div>
+
+<header class="topbar" id="topbar">
+  <div class="brand" aria-label="Kilómetro Cero">
+    <span class="plaque" aria-hidden="true"><b>KM</b><i>0</i></span>
+    <span class="brand-name">Kilómetro Cero</span>
+  </div>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="btnRoutes" aria-label="Rutas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>
+  </button>
+  <button class="iconbtn" id="btnHistory" aria-label="Mis carreras">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+  </button>
+  <button class="iconbtn" id="btnVoice" aria-label="Avisos por voz" aria-pressed="true">
+    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
+  </button>
+  <button class="iconbtn" id="btnHelp" aria-label="Ayuda">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<div class="fabs">
+  <button class="fab hide-plan" id="btnFit" aria-label="Ver la ruta completa" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+  <button class="fab following" id="btnLocate" aria-label="Centrar en mi posición">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+  </button>
+</div>
+
+<div class="viewing" id="viewing" hidden><span id="viewingText"></span><button id="btnViewClose" aria-label="Dejar de ver">
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+
+<section class="panel" id="panel" aria-label="Carrera">
+  <button class="grab" id="btnGrab" aria-label="Plegar o desplegar el panel"></button>
+  <div class="panel-head">
+    <span class="pill" id="gpsPill"><span class="dot"></span><span id="gpsText">Buscando GPS…</span></span>
+    <span class="pill" id="statusPill"><span class="dot"></span><span id="statusText">Listo</span></span>
+  </div>
+  <div class="hero">
+    <div class="dist"><span class="big" id="dist">0,00</span><span class="unit">km</span></div>
+    <div class="time"><div class="lbl">Tiempo</div><div class="mid" id="time">0:00</div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="lbl">Ritmo actual</span><span class="val" id="pace">–:––</span></div>
+    <div class="stat"><span class="lbl">Ritmo medio</span><span class="val" id="avg">–:––</span></div>
+    <div class="stat"><span class="lbl" id="lastLbl">Último km</span><span class="val" id="last">–:––</span></div>
+  </div>
+  <div class="routebar" id="routeBar" hidden>
+    <div class="row"><span class="rname" id="rName"></span><span class="rinfo" id="rInfo"></span></div>
+    <div class="bar"><i id="rBar"></i></div>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="btnStart">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Empezar</button>
+    <button class="btn dark" id="btnPause" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>Pausa</button>
+    <button class="btn primary" id="btnResume" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>Seguir</button>
+    <button class="btn outline" id="btnFinish" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Terminar</button>
+  </div>
+</section>
+
+<section class="planner" id="planner" hidden aria-label="Crear ruta">
+  <div class="top">
+    <div><div class="lbl">Ruta nueva</div><div class="pd"><span id="pDist">0,00</span> <span class="unit">km</span></div></div>
+    <label class="toggle"><input type="checkbox" id="pSnap" checked> Ajustar a caminos</label>
+  </div>
+  <div class="hint" id="pHint">Toca el mapa para marcar el inicio.</div>
+  <div id="pMain" class="actions">
+    <div class="row">
+      <button class="btn soft sm" id="pUndo">Deshacer</button>
+      <button class="btn soft sm" id="pLoop">Cerrar circuito</button>
+    </div>
+    <div class="row">
+      <button class="btn outline sm" id="pCancel">Cancelar</button>
+      <button class="btn primary sm" id="pSave">Guardar</button>
+    </div>
+  </div>
+  <div id="pName" class="actions" hidden>
+    <label class="lbl" for="pNameInput">Nombre de la ruta</label>
+    <input class="field" id="pNameInput" maxlength="40" placeholder="Ej.: Retiro + Madrid Río" autocomplete="off">
+    <div class="row">
+      <button class="btn outline sm" id="pNameBack">Volver</button>
+      <button class="btn primary sm" id="pNameOk">Guardar ruta</button>
+    </div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="sheet" id="sheetRoutes" hidden role="dialog" aria-labelledby="hRoutes">
+  <header><h2 id="hRoutes">Rutas</h2><button class="close" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <h3>Clásicas de Madrid</h3>
+  <div class="list" id="presetList"></div>
+  <h3>Mis rutas</h3>
+  <div class="list" id="customList"></div>
+  <div class="actions">
+    <button class="btn dark sm" id="btnPlan">Crear ruta en el mapa</button>
+    <button class="btn soft sm" id="btnClearRoute" hidden>Quitar ruta del mapa</button>
+  </div>
+  <p class="note">Las rutas se trazan sobre los caminos peatonales de OpenStreetMap. Échales un vistazo antes de salir.</p>
+</section>
+
+<section class="sheet" id="sheetHistory" hidden role="dialog" aria-labelledby="hHistory">
+  <header><h2 id="hHistory">Mis carreras</h2><button class="close" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="list" id="runList"></div>
+  <p class="note">Se guardan solo en este móvil y en este navegador. Exporta el GPX si quieres conservarlas o subirlas a Strava.</p>
+</section>
+
+<section class="sheet" id="sheetSummary" hidden role="dialog" aria-labelledby="hSummary">
+  <header><h2 id="hSummary">Carrera terminada</h2></header>
+  <div class="hero">
+    <div class="dist"><span class="big" id="sDist">0,00</span><span class="unit">km</span></div>
+    <div class="time"><div class="lbl">Tiempo</div><div class="mid" id="sTime">0:00</div></div>
+  </div>
+  <div class="sumgrid">
+    <div class="stat"><span class="lbl">Ritmo medio</span><span class="val" id="sAvg">–:––</span></div>
+    <div class="stat"><span class="lbl">Mejor km</span><span class="val" id="sBest">–:––</span></div>
+    <div class="stat"><span class="lbl">Ruta</span><span class="val" id="sRoute" style="font-size:17px;font-family:var(--f-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Libre</span></div>
+  </div>
+  <h3>Parciales</h3>
+  <div class="splits" id="sSplits"></div>
+  <div class="actions">
+    <button class="btn primary sm" id="btnSave">Guardar carrera</button>
+    <div class="row">
+      <button class="btn soft sm" id="btnGpxNow">Exportar GPX</button>
+      <button class="btn outline sm" id="btnKeepGoing">Reanudar</button>
+    </div>
+    <button class="btn danger sm" id="btnDiscard">Descartar</button>
+  </div>
+</section>
+
+<section class="sheet" id="sheetRecover" hidden role="dialog" aria-labelledby="hRecover">
+  <header><h2 id="hRecover">Carrera sin terminar</h2></header>
+  <p class="note" id="recText" style="font-size:15px;color:var(--ink)"></p>
+  <div class="actions">
+    <button class="btn primary sm" id="btnRecContinue">Continuar</button>
+    <div class="row">
+      <button class="btn outline sm" id="btnRecFinish">Terminar y ver resumen</button>
+    </div>
+    <button class="btn danger sm" id="btnRecDiscard">Descartar</button>
+  </div>
+</section>
+
+<section class="sheet" id="sheetHelp" hidden role="dialog" aria-labelledby="hHelp">
+  <header><h2 id="hHelp">Cómo usarla</h2><button class="close" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <ol class="help">
+    <li><b>Pantalla encendida.</b> Si bloqueas el móvil o cambias de app, el navegador deja de recibir el GPS. La app intenta mantener la pantalla activa mientras grabas.</li>
+    <li><b>Como una app.</b> En Safari: Compartir → Añadir a pantalla de inicio. Se abrirá a pantalla completa con el icono de Km 0.</li>
+    <li><b>Espera a que el GPS esté en verde</b> (±10 m o menos) antes de empezar. Los primeros segundos suelen ser imprecisos.</li>
+    <li><b>Rutas.</b> Elige una clásica o crea la tuya tocando el mapa. Mientras corres verás cuánto llevas y cuánto te falta, y un aviso si te sales.</li>
+    <li><b>Voz.</b> Cada kilómetro oirás el ritmo del parcial y el tiempo total. Se apaga con el altavoz de arriba.</li>
+    <li><b>Strava.</b> Exporta el GPX y súbelo desde strava.com → Subir actividad → Archivo.</li>
+  </ol>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* ---------- utilidades ---------- */
+const $ = (s) => document.querySelector(s);
+const K = { runs:'km0.runs', cur:'km0.current', routes:'km0.routes', cache:'km0.routecache.v1', prefs:'km0.prefs' };
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+const toR = Math.PI / 180;
+function hav(a, b){
+  const dLat = (b[0]-a[0])*toR, dLng = (b[1]-a[1])*toR;
+  const s = Math.sin(dLat/2)**2 + Math.cos(a[0]*toR)*Math.cos(b[0]*toR)*Math.sin(dLng/2)**2;
+  return 2*6371008.8*Math.asin(Math.min(1, Math.sqrt(s)));
+}
+function fastDist(a, b){
+  const x = (b[1]-a[1]) * Math.cos(a[0]*toR) * 111320, y = (b[0]-a[0]) * 110574;
+  return Math.sqrt(x*x + y*y);
+}
+function pathLen(c){ let d = 0; for(let i=1;i<c.length;i++) d += hav(c[i-1], c[i]); return d; }
+function cumul(c){ const o=[0]; for(let i=1;i<c.length;i++) o.push(o[i-1] + hav(c[i-1], c[i])); return o; }
+const r6 = (n) => Math.round(n*1e6)/1e6;
+
+function fmtKm(m, dec=2){ return (Math.max(0,m)/1000).toFixed(dec).replace('.', ','); }
+function fmtDur(ms){
+  const s = Math.max(0, Math.floor(ms/1000)), h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return h ? `${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}` : `${m}:${String(x).padStart(2,'0')}`;
+}
+function fmtPace(spk){
+  if(!isFinite(spk) || spk <= 0 || spk > 1800) return '–:––';
+  const s = Math.round(spk); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+}
+function sayPace(spk){
+  const s = Math.round(spk), m = Math.floor(s/60), x = s%60;
+  return `${m} ${m===1?'minuto':'minutos'}${x ? ' ' + x + (x===1?' segundo':' segundos') : ''} por kilómetro`;
+}
+function sayDur(ms){
+  const s = Math.floor(ms/1000), h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  const p = [];
+  if(h) p.push(`${h} ${h===1?'hora':'horas'}`);
+  if(m) p.push(`${m} ${m===1?'minuto':'minutos'}`);
+  if(!h && x) p.push(`${x} ${x===1?'segundo':'segundos'}`);
+  return p.join(' ') || '0 segundos';
+}
+const dateFmt = new Intl.DateTimeFormat('es-ES', { weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let toastTimer;
+function toast(msg, ms=3800){
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms);
+}
+
+/* ---------- rutas clásicas (puntos de paso; el trazado se ajusta a caminos reales) ---------- */
+const PRESETS = [
+  { id:'retiro', name:'Vuelta al Retiro', sub:'Retiro · circuito por el interior del parque',
+    wps:[[40.4196,-3.6870],[40.4207,-3.6824],[40.4211,-3.6780],[40.4176,-3.6773],[40.4147,-3.6775],[40.4112,-3.6790],[40.4095,-3.6824],[40.4098,-3.6866],[40.4130,-3.6874],[40.4163,-3.6873],[40.4196,-3.6870]] },
+  { id:'madridrio', name:'Madrid Río', sub:'Puente del Rey – Matadero · ida y vuelta', outAndBack:true,
+    wps:[[40.4206,-3.7226],[40.4142,-3.7200],[40.3997,-3.7149],[40.3921,-3.6980]] },
+  { id:'debod', name:'Debod y Parque del Oeste', sub:'Moncloa-Argüelles · circuito con cuestas',
+    wps:[[40.4240,-3.7178],[40.4268,-3.7172],[40.4300,-3.7190],[40.4322,-3.7212],[40.4288,-3.7228],[40.4262,-3.7212],[40.4240,-3.7178]] }
+];
+
+async function osrm(wps){
+  const q = wps.map(p => `${p[1].toFixed(6)},${p[0].toFixed(6)}`).join(';');
+  const url = `https://routing.openstreetmap.de/routed-foot/route/v1/foot/${q}?overview=full&geometries=geojson&steps=false`;
+  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 12000);
+  try{
+    const r = await fetch(url, { signal: ctrl.signal });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if(j.code !== 'Ok' || !j.routes || !j.routes.length) throw new Error(j.code || 'sin ruta');
+    return j.routes[0].geometry.coordinates.map(c => [r6(c[1]), r6(c[0])]);
+  } finally { clearTimeout(tm); }
+}
+
+/* ---------- mapa ---------- */
+const map = L.map('map', { zoomControl:false, attributionControl:false, zoomSnap:0.5 }).setView([40.41678, -3.70379], 14);
+L.control.attribution({ position:'topright', prefix:false }).addTo(map);
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && darkMQ.matches);
+let tiles = null;
+function setTiles(){
+  const url = isDark()
+    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+    : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+  if(tiles) map.removeLayer(tiles);
+  tiles = L.tileLayer(url, { subdomains:'abcd', maxZoom:20,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' }).addTo(map);
+}
+setTiles();
+
+const routeLayer = L.layerGroup().addTo(map);
+const planLayer = L.layerGroup().addTo(map);
+const viewLayer = L.layerGroup().addTo(map);
+const trackLine = L.polyline([], { weight:5, opacity:.95, lineCap:'round', lineJoin:'round', interactive:false }).addTo(map);
+const accCircle = L.circle([0,0], { radius:1, stroke:false, fillOpacity:.13, interactive:false });
+const meMarker = L.marker([0,0], { icon:L.divIcon({ className:'me', html:'<span class="me-dot"></span>', iconSize:[22,22], iconAnchor:[11,11] }), interactive:false, keyboard:false, zIndexOffset:1000 });
+let routePoly = null;
+
+function recolor(){
+  trackLine.setStyle({ color: css('--track') });
+  accCircle.setStyle({ fillColor: css('--loc') });
+  if(routePoly) routePoly.setStyle({ color: css('--route') });
+}
+recolor();
+const onScheme = () => { setTiles(); recolor(); };
+darkMQ.addEventListener ? darkMQ.addEventListener('change', onScheme) : darkMQ.addListener(onScheme);
+
+/* medidas de la interfaz que tapan el mapa */
+const panel = $('#panel'), planner = $('#planner'), topbar = $('#topbar');
+function bottomH(){ const el = document.body.classList.contains('planning') ? planner : panel; return el.offsetHeight; }
+function syncHeights(){
+  document.documentElement.style.setProperty('--panel-h', bottomH() + 'px');
+  document.documentElement.style.setProperty('--top-h', topbar.offsetHeight + 'px');
+}
+if('ResizeObserver' in window){ const ro = new ResizeObserver(syncHeights); ro.observe(panel); ro.observe(planner); ro.observe(topbar); }
+window.addEventListener('resize', syncHeights); syncHeights();
+
+function centerOn(ll, zoom){
+  const z = zoom != null ? zoom : map.getZoom();
+  const off = (bottomH() - topbar.offsetHeight) / 2;
+  const p = map.project(L.latLng(ll), z).add([0, off]);
+  map.setView(map.unproject(p, z), z, { animate: true });
+}
+function fitCoords(coords){
+  if(!coords || !coords.length) return;
+  map.fitBounds(L.latLngBounds(coords), { paddingTopLeft:[24, topbar.offsetHeight + 24], paddingBottomRight:[72, bottomH() + 24], maxZoom:17 });
+}
+
+/* ---------- estado ---------- */
+const MAX_ACC = 35;          // metros: por encima no se usa el punto
+const prefs = Object.assign({ voice:true, routeId:null, snap:true, compact:false }, store.get(K.prefs, {}));
+const savePrefs = () => store.set(K.prefs, prefs);
+
+const newRun = () => ({ status:'idle', startWall:0, accMs:0, resumeAt:0, segs:[], distance:0, splits:[], routeName:null });
+let run = newRun();
+let fix = null, firstFix = true, follow = true, watchId = null;
+let activeRoute = null, routeIdx = 0;
+
+const elapsed = () => run.accMs + (run.status === 'running' ? Date.now() - run.resumeAt : 0);
+
+/* ---------- GPS ---------- */
+function setGps(state, acc){
+  const pill = $('#gpsPill'), txt = $('#gpsText');
+  pill.classList.remove('good','warn','bad');
+  if(state === 'fix'){
+    pill.classList.add(acc <= 12 ? 'good' : acc <= MAX_ACC ? 'warn' : 'bad');
+    txt.textContent = `GPS ±${Math.round(acc)} m`;
+  } else if(state === 'denied'){ pill.classList.add('bad'); txt.textContent = 'Sin permiso de ubicación'; }
+  else if(state === 'none'){ pill.classList.add('bad'); txt.textContent = 'GPS no disponible'; }
+  else if(state === 'insecure'){ pill.classList.add('bad'); txt.textContent = 'Necesita https'; }
+  else { txt.textContent = 'Buscando GPS…'; }
+}
+function startWatch(){
+  if(!window.isSecureContext){ setGps('insecure'); toast('El GPS solo funciona si abres la app desde una dirección https.'); return; }
+  if(!('geolocation' in navigator)){ setGps('none'); return; }
+  if(watchId !== null) return;
+  watchId = navigator.geolocation.watchPosition(onPos, onPosErr, { enableHighAccuracy:true, maximumAge:0, timeout:30000 });
+}
+function onPosErr(e){
+  if(e.code === 1){
+    if(watchId !== null){ navigator.geolocation.clearWatch(watchId); watchId = null; }
+    setGps('denied');
+    toast('Permite la ubicación para este sitio en los ajustes del navegador y vuelve a pulsar el botón de centrar.', 6000);
+  } else if(fix === null) setGps('search');
+}
+function onPos(pos){
+  const c = pos.coords, ll = [c.latitude, c.longitude], acc = c.accuracy || 99, t = pos.timestamp || Date.now();
+  fix = { ll, acc, t };
+  setGps('fix', acc);
+  meMarker.setLatLng(ll); accCircle.setLatLng(ll); accCircle.setRadius(acc);
+  if(!map.hasLayer(meMarker)){ accCircle.addTo(map); meMarker.addTo(map); }
+  if(firstFix){ firstFix = false; if(follow && !viewing && !planning()) centerOn(ll, 16); }
+  else if(follow && !viewing && !planning()) centerOn(ll);
+  if(run.status === 'running') addPoint(ll, acc, t);
+  if(activeRoute) updateRouteProgress(ll);
+}
+
+/* ---------- grabación ---------- */
+function addPoint(ll, acc, t){
+  if(acc > MAX_ACC) return;
+  const seg = run.segs[run.segs.length - 1];
+  const last = seg[seg.length - 1];
+  if(last){
+    const d = hav([last[0], last[1]], ll), dt = (t - last[2]) / 1000;
+    if(dt <= 0) return;
+    if(d < Math.max(5, acc * 0.5) && dt < 20) return;   // ruido estando quieto
+    if(d / dt > 9 && dt < 30) return;                    // salto imposible a pie
+    run.distance += d;
+  }
+  seg.push([r6(ll[0]), r6(ll[1]), t]);
+  drawTrack();
+  checkSplits();
+  saveSoon();
+}
+function drawTrack(){ trackLine.setLatLngs(run.segs.map(s => s.map(p => [p[0], p[1]]))); }
+
+function checkSplits(){
+  const done = Math.floor(run.distance / 1000);
+  while(run.splits.length < done){
+    const total = elapsed();
+    const sp = total - run.splits.reduce((a, b) => a + b, 0);
+    run.splits.push(sp);
+    const km = run.splits.length;
+    if(navigator.vibrate) navigator.vibrate([150, 80, 150]);
+    say(`Kilómetro ${km}. Ritmo ${sayPace(sp / 1000)}. Tiempo total, ${sayDur(total)}.`);
+  }
+}
+function currentPace(){
+  const seg = run.segs[run.segs.length - 1];
+  if(!seg || seg.length < 2) return NaN;
+  const lastT = seg[seg.length - 1][2];
+  if(Date.now() - lastT > 15000) return NaN;
+  let d = 0, i = seg.length - 1;
+  while(i > 0 && lastT - seg[i-1][2] <= 30000){ d += hav(seg[i-1], seg[i]); i--; }
+  const dt = (lastT - seg[i][2]) / 1000;
+  if(d < 20 || dt < 5) return NaN;
+  return dt / (d / 1000);
+}
+
+/* voz */
+function say(text){
+  if(!prefs.voice || !('speechSynthesis' in window)) return;
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'es-ES'; u.rate = 1.02;
+    const vs = speechSynthesis.getVoices();
+    const v = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang));
+    if(v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* pantalla encendida */
+let wake = null, wakeWarned = false;
+async function requestWake(){
+  if(!('wakeLock' in navigator)){
+    if(!wakeWarned){ wakeWarned = true; toast('Deja la pantalla encendida: con el móvil bloqueado el GPS se detiene.', 6000); }
+    return;
+  }
+  try{ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
+  catch(e){ wake = null; }
+}
+function releaseWake(){ try{ if(wake) wake.release(); }catch(e){} wake = null; }
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible'){ if(run.status !== 'idle') requestWake(); }
+  else if(run.status !== 'idle') saveNow();
+});
+window.addEventListener('pagehide', () => { if(run.status !== 'idle') saveNow(); });
+
+/* guardado de la carrera en curso */
+let saveTimer = null;
+function saveNow(){ clearTimeout(saveTimer); saveTimer = null; if(run.status === 'idle') store.del(K.cur); else store.set(K.cur, run); }
+function saveSoon(){ if(!saveTimer) saveTimer = setTimeout(saveNow, 8000); }
+
+function pushFreshFix(){
+  if(fix && Date.now() - fix.t < 10000 && fix.acc <= MAX_ACC){
+    run.segs[run.segs.length - 1].push([r6(fix.ll[0]), r6(fix.ll[1]), Date.now()]);
+  }
+}
+function start(){
+  clearView();
+  run = newRun();
+  run.status = 'running'; run.startWall = Date.now(); run.resumeAt = run.startWall; run.segs = [[]];
+  run.routeName = activeRoute ? activeRoute.name : null;
+  routeIdx = 0;
+  pushFreshFix(); drawTrack();
+  startWatch(); requestWake(); setFollow(true);
+  if(fix) centerOn(fix.ll, Math.max(map.getZoom(), 16));
+  say(activeRoute ? `Empezamos. Ruta ${activeRoute.name}, ${fmtKm(activeRoute.total, 1)} kilómetros.` : 'Empezamos.');
+  saveNow(); render();
+}
+function pause(){
+  if(run.status !== 'running') return;
+  run.accMs += Date.now() - run.resumeAt; run.status = 'paused';
+  say('Pausa.'); saveNow(); render();
+}
+function resume(){
+  if(run.status !== 'paused') return;
+  run.status = 'running'; run.resumeAt = Date.now(); run.segs.push([]);
+  pushFreshFix(); requestWake(); setFollow(true);
+  say('Seguimos.'); saveNow(); render();
+}
+function finish(){
+  if(run.status === 'running'){ run.accMs += Date.now() - run.resumeAt; run.status = 'paused'; }
+  saveNow(); render(); openSummary();
+}
+function toSaved(r){
+  return { id: 'r' + r.startWall, start: r.startWall, dur: r.accMs, dist: Math.round(r.distance), splits: r.splits.slice(), route: r.routeName,
+    segs: r.segs.filter(s => s.length).map(s => s.map(p => [p[0], p[1], Math.round((p[2] - r.startWall) / 1000)])) };
+}
+function endSession(){ run = newRun(); store.del(K.cur); releaseWake(); drawTrack(); render(); }
+
+/* ---------- ruta activa ---------- */
+function drawRoute(){
+  routeLayer.clearLayers(); routePoly = null;
+  if(!activeRoute) return;
+  const c = activeRoute.coords;
+  routePoly = L.polyline(c, { color: css('--route'), weight:7, opacity:.5, lineCap:'round', lineJoin:'round', dashArray: activeRoute.approx ? '2 10' : null, interactive:false }).addTo(routeLayer);
+  const startPt = c[0], endPt = c[c.length - 1];
+  const loop = hav(startPt, endPt) < 60;
+  L.marker(startPt, { icon:L.divIcon({ className:'', html:'<span class="pin start">S</span>', iconSize:[26,26], iconAnchor:[13,13] }), interactive:false, keyboard:false }).addTo(routeLayer);
+  if(!loop) L.marker(endPt, { icon:L.divIcon({ className:'', html:'<span class="pin end">M</span>', iconSize:[26,26], iconAnchor:[13,13] }), interactive:false, keyboard:false }).addTo(routeLayer);
+}
+function setActiveRoute(r){
+  activeRoute = r;
+  if(run.status !== 'idle') run.routeName = r ? r.name : null;
+  if(r){ r.cum = cumul(r.coords); r.total = r.cum[r.cum.length - 1]; }
+  routeIdx = 0;
+  prefs.routeId = r ? r.id : null; savePrefs();
+  drawRoute(); renderRouteBar();
+  $('#btnFit').hidden = !r;
+  if(r && fix) updateRouteProgress(fix.ll);
+}
+async function resolveRoute(def, silent){
+  if(def.coords) return { id:def.id, name:def.name, coords:def.coords, approx:!!def.approx };
+  const cache = store.get(K.cache, {});
+  if(cache[def.id]) return { id:def.id, name:def.name, coords:cache[def.id], approx:false };
+  try{
+    let c = await osrm(def.wps);
+    if(def.outAndBack) c = c.concat(c.slice(0, -1).reverse());
+    cache[def.id] = c; store.set(K.cache, cache);
+    return { id:def.id, name:def.name, coords:c, approx:false };
+  }catch(e){
+    if(!silent) toast('No he podido trazar la ruta sobre caminos ahora mismo. Te muestro un trazado aproximado.', 5000);
+    let c = def.wps.slice();
+    if(def.outAndBack) c = c.concat(c.slice(0, -1).reverse());
+    return { id:def.id, name:def.name, coords:c, approx:true };
+  }
+}
+async function chooseRoute(def){
+  closeSheets();
+  toast('Cargando ruta…', 2000);
+  const r = await resolveRoute(def, false);
+  setFollow(false);
+  setActiveRoute(r);
+  fitCoords(r.coords);
+}
+function updateRouteProgress(ll){
+  const r = activeRoute; if(!r) return;
+  const c = r.coords; let best = -1, bestD = Infinity;
+  const lo = Math.max(0, routeIdx - 20), hi = Math.min(c.length - 1, routeIdx + 400);
+  for(let i = lo; i <= hi; i++){ const d = fastDist(ll, c[i]); if(d < bestD){ bestD = d; best = i; } }
+  if(bestD > 60){ for(let i = 0; i < c.length; i++){ const d = fastDist(ll, c[i]); if(d < bestD - 20){ bestD = d; best = i; } } }
+  if(best < 0) return;
+  if(run.status !== 'idle') routeIdx = best;
+  r.progress = r.cum[best]; r.off = bestD;
+  renderRouteBar();
+}
+function renderRouteBar(){
+  const bar = $('#routeBar');
+  if(!activeRoute){ bar.hidden = true; return; }
+  bar.hidden = false;
+  const r = activeRoute, info = $('#rInfo');
+  $('#rName').textContent = r.name + (r.approx ? ' (aprox.)' : '');
+  info.classList.remove('off');
+  if(run.status === 'idle'){
+    info.textContent = `${fmtKm(r.total, 1)} km`;
+    $('#rBar').style.width = '0%';
+    if(fix && r.off != null && r.off > 150) info.textContent = `${fmtKm(r.total, 1)} km · inicio a ${fmtKm(hav(fix.ll, r.coords[0]), 1)} km`;
+    return;
+  }
+  const done = r.progress || 0;
+  $('#rBar').style.width = Math.min(100, done / r.total * 100).toFixed(1) + '%';
+  if(r.off != null && r.off > 60){ info.textContent = `Fuera de ruta · a ${Math.round(r.off)} m`; info.classList.add('off'); }
+  else info.textContent = `Quedan ${fmtKm(r.total - done, 1)} km`;
+}
+
+/* ---------- interfaz ---------- */
+function setFollow(on){ follow = on; $('#btnLocate').classList.toggle('following', on); }
+map.on('dragstart', () => setFollow(false));
+
+function render(){
+  const s = run.status;
+  $('#btnStart').hidden = s !== 'idle';
+  $('#btnPause').hidden = s !== 'running';
+  $('#btnResume').hidden = s !== 'paused';
+  $('#btnFinish').hidden = s !== 'paused';
+  const pill = $('#statusPill'); pill.classList.remove('rec','pause');
+  if(s === 'running'){ pill.classList.add('rec'); $('#statusText').textContent = 'Grabando'; }
+  else if(s === 'paused'){ pill.classList.add('pause'); $('#statusText').textContent = 'En pausa'; }
+  else $('#statusText').textContent = activeRoute ? 'Ruta lista' : 'Listo';
+  document.body.classList.toggle('recording', s === 'running');
+  renderStats(); renderRouteBar();
+}
+function renderStats(){
+  const el = elapsed();
+  $('#dist').textContent = fmtKm(run.distance);
+  $('#time').textContent = fmtDur(el);
+  $('#avg').textContent = run.distance > 50 ? fmtPace((el / 1000) / (run.distance / 1000)) : '–:––';
+  $('#pace').textContent = run.status === 'running' ? fmtPace(currentPace()) : '–:––';
+  const n = run.splits.length;
+  $('#lastLbl').textContent = n ? `Km ${n}` : 'Último km';
+  $('#last').textContent = n ? fmtPace(run.splits[n - 1] / 1000) : '–:––';
+}
+setInterval(() => { if(run.status !== 'idle') renderStats(); }, 500);
+
+$('#btnStart').onclick = start;
+$('#btnPause').onclick = pause;
+$('#btnResume').onclick = resume;
+$('#btnFinish').onclick = finish;
+$('#btnGrab').onclick = () => { prefs.compact = !panel.classList.contains('compact'); panel.classList.toggle('compact', prefs.compact); savePrefs(); };
+panel.classList.toggle('compact', !!prefs.compact);
+
+$('#btnLocate').onclick = () => {
+  clearView();
+  if(watchId === null) startWatch();
+  setFollow(true);
+  if(fix) centerOn(fix.ll, Math.max(map.getZoom(), 16));
+  else toast('Buscando tu posición…', 2500);
+};
+$('#btnFit').onclick = () => { if(activeRoute){ setFollow(false); fitCoords(activeRoute.coords); } };
+
+const voiceBtn = $('#btnVoice');
+function renderVoice(){ voiceBtn.setAttribute('aria-pressed', prefs.voice ? 'true' : 'false'); }
+voiceBtn.onclick = () => { prefs.voice = !prefs.voice; savePrefs(); renderVoice(); if(prefs.voice) say('Avisos de voz activados.'); else if('speechSynthesis' in window) speechSynthesis.cancel(); toast(prefs.voice ? 'Avisos de voz activados' : 'Avisos de voz desactivados', 1800); };
+renderVoice();
+
+/* hojas */
+const scrim = $('#scrim');
+let openSheet = null;
+function showSheet(id, modal){
+  closeSheets();
+  openSheet = $(id); openSheet.hidden = false; scrim.hidden = false;
+  scrim.dataset.modal = modal ? '1' : '';
+}
+function closeSheets(){
+  document.querySelectorAll('.sheet').forEach(s => { s.hidden = true; });
+  scrim.hidden = true; openSheet = null;
+}
+scrim.onclick = () => { if(!scrim.dataset.modal) closeSheets(); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheets);
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && openSheet && !scrim.dataset.modal) closeSheets(); });
+$('#btnHelp').onclick = () => showSheet('#sheetHelp');
+
+/* confirmación en dos toques */
+function twoTap(btn, label, action){
+  if(btn.dataset.armed){ action(); return; }
+  const orig = btn.textContent;
+  btn.dataset.armed = '1'; btn.textContent = label; btn.classList.add('confirm');
+  setTimeout(() => { if(btn.isConnected){ delete btn.dataset.armed; btn.textContent = orig; btn.classList.remove('confirm'); } }, 3500);
+}
+
+/* rutas */
+function routeItem(def, cachedLen, custom){
+  const el = document.createElement('div');
+  el.className = 'item' + (activeRoute && activeRoute.id === def.id ? ' active' : '');
+  const km = cachedLen ? `${fmtKm(cachedLen, 1)}` : '';
+  el.innerHTML = `<div class="body"><span class="t">${esc(def.name)}</span><span class="s">${esc(def.sub || 'Ruta propia')}</span></div>
+    ${km ? `<span class="k">${km}<small style="font-size:13px;color:var(--muted);margin-left:3px">km</small></span>` : ''}
+    <div class="acts"><button class="chip use">${activeRoute && activeRoute.id === def.id ? 'Ver' : 'Usar'}</button>${custom ? '<button class="chip del">Borrar</button>' : ''}</div>`;
+  el.querySelector('.use').onclick = () => chooseRoute(def);
+  if(custom){
+    const del = el.querySelector('.del');
+    del.onclick = () => twoTap(del, '¿Seguro?', () => {
+      const list = store.get(K.routes, []).filter(r => r.id !== def.id);
+      store.set(K.routes, list);
+      if(activeRoute && activeRoute.id === def.id) setActiveRoute(null), render();
+      renderRoutes();
+    });
+  }
+  return el;
+}
+function renderRoutes(){
+  const cache = store.get(K.cache, {});
+  const pl = $('#presetList'); pl.innerHTML = '';
+  PRESETS.forEach(p => pl.appendChild(routeItem(p, cache[p.id] ? pathLen(cache[p.id]) : null, false)));
+  const cl = $('#customList'); cl.innerHTML = '';
+  const custom = store.get(K.routes, []);
+  if(!custom.length){ const e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Todavía no has creado ninguna. Toca “Crear ruta en el mapa” y marca los puntos por donde quieres pasar.'; cl.appendChild(e); }
+  custom.forEach(r => cl.appendChild(routeItem(r, pathLen(r.coords), true)));
+  $('#btnClearRoute').hidden = !activeRoute;
+}
+$('#btnRoutes').onclick = () => { renderRoutes(); showSheet('#sheetRoutes'); };
+$('#btnClearRoute').onclick = () => { setActiveRoute(null); render(); closeSheets(); };
+
+/* ---------- crear ruta ---------- */
+let plan = null;
+const planning = () => document.body.classList.contains('planning');
+$('#btnPlan').onclick = () => {
+  if(run.status !== 'idle'){ toast('Termina la carrera antes de crear una ruta.'); return; }
+  closeSheets(); clearView();
+  plan = { wps:[], legs:[], busy:false };
+  $('#pSnap').checked = prefs.snap;
+  document.body.classList.add('planning');
+  planner.hidden = false; $('#pMain').hidden = false; $('#pName').hidden = true;
+  setFollow(false); syncHeights(); renderPlan();
+  map.on('click', onPlanClick);
+};
+function exitPlan(){
+  map.off('click', onPlanClick);
+  plan = null; planLayer.clearLayers();
+  document.body.classList.remove('planning'); planner.hidden = true; syncHeights();
+}
+async function addPlanPoint(p){
+  if(!plan || plan.busy) return;
+  plan.wps.push(p);
+  if(plan.wps.length > 1){
+    const a = plan.wps[plan.wps.length - 2];
+    let leg = [a, p];
+    if(prefs.snap){
+      plan.busy = true; renderPlan();
+      try{ leg = await osrm([a, p]); }
+      catch(e){ toast('No he podido ajustar este tramo a caminos: va en línea recta.'); }
+      if(!plan) return;
+      plan.busy = false;
+    }
+    plan.legs.push(leg);
+  }
+  renderPlan();
+}
+function onPlanClick(e){ addPlanPoint([r6(e.latlng.lat), r6(e.latlng.lng)]); }
+function planCoords(){
+  const out = [];
+  plan.legs.forEach(l => l.forEach(p => { const q = out[out.length - 1]; if(!q || q[0] !== p[0] || q[1] !== p[1]) out.push(p); }));
+  return out;
+}
+function renderPlan(){
+  planLayer.clearLayers();
+  const coords = planCoords();
+  if(coords.length > 1) L.polyline(coords, { color: css('--accent'), weight:5, opacity:.9, lineCap:'round', lineJoin:'round', interactive:false }).addTo(planLayer);
+  plan.wps.forEach((p, i) => L.circleMarker(p, { radius: i === 0 ? 8 : 6, color: css('--ink'), weight:3, fillColor: i === 0 ? css('--good') : css('--surface'), fillOpacity:1, interactive:false }).addTo(planLayer));
+  $('#pDist').textContent = fmtKm(pathLen(coords));
+  const n = plan.wps.length;
+  $('#pHint').textContent = plan.busy ? 'Ajustando el tramo a los caminos…' : n === 0 ? 'Toca el mapa para marcar el inicio.' : n === 1 ? 'Ahora toca el siguiente punto por el que quieres pasar.' : `${n} puntos. Sigue tocando para alargarla.`;
+  $('#pUndo').disabled = n === 0; $('#pLoop').disabled = n < 2; $('#pSave').disabled = n < 2;
+}
+$('#pSnap').onchange = (e) => { prefs.snap = e.target.checked; savePrefs(); };
+$('#pUndo').onclick = () => { if(!plan || plan.busy || !plan.wps.length) return; if(plan.wps.length > 1) plan.legs.pop(); plan.wps.pop(); renderPlan(); };
+$('#pLoop').onclick = () => { if(plan && plan.wps.length > 1) addPlanPoint(plan.wps[0]); };
+$('#pCancel').onclick = exitPlan;
+$('#pSave').onclick = () => { if(!plan || plan.wps.length < 2) return; $('#pMain').hidden = true; $('#pName').hidden = false; syncHeights(); setTimeout(() => $('#pNameInput').focus(), 50); };
+$('#pNameBack').onclick = () => { $('#pMain').hidden = false; $('#pName').hidden = true; syncHeights(); };
+$('#pNameOk').onclick = () => {
+  const name = $('#pNameInput').value.trim() || `Ruta ${new Date().toLocaleDateString('es-ES')}`;
+  const coords = planCoords();
+  const r = { id:'c' + Date.now(), name, sub:'Ruta propia', coords };
+  const list = store.get(K.routes, []); list.unshift(r);
+  if(!store.set(K.routes, list)){ toast('No queda espacio para guardar la ruta. Borra alguna carrera o ruta antigua.'); return; }
+  $('#pNameInput').value = '';
+  exitPlan();
+  setActiveRoute({ id:r.id, name:r.name, coords:r.coords });
+  fitCoords(r.coords); render();
+  toast(`Ruta “${name}” guardada · ${fmtKm(pathLen(coords), 1)} km`);
+};
+
+/* ---------- resumen ---------- */
+function openSummary(){
+  const el = elapsed();
+  $('#sDist').textContent = fmtKm(run.distance);
+  $('#sTime').textContent = fmtDur(el);
+  $('#sAvg').textContent = run.distance > 50 ? fmtPace((el / 1000) / (run.distance / 1000)) : '–:––';
+  $('#sBest').textContent = run.splits.length ? fmtPace(Math.min(...run.splits) / 1000) : '–:––';
+  $('#sRoute').textContent = run.routeName || 'Libre';
+  renderSplits($('#sSplits'), run.splits, run.distance, el);
+  showSheet('#sheetSummary', true);
+}
+function renderSplits(box, splits, dist, total){
+  box.innerHTML = '';
+  const rows = splits.map((ms, i) => ({ lab:`Km ${i + 1}`, pace: ms / 1000 }));
+  const rest = dist - splits.length * 1000;
+  if(rest > 50){ const ms = total - splits.reduce((a, b) => a + b, 0); rows.push({ lab: fmtKm(rest, 2), pace: (ms / 1000) / (rest / 1000) }); }
+  if(!rows.length){ box.innerHTML = '<p class="empty">Sin parciales: la carrera ha sido muy corta.</p>'; return; }
+  const fastest = Math.min(...rows.map(r => r.pace)), slowest = Math.max(...rows.map(r => r.pace));
+  rows.forEach(r => {
+    const w = slowest === fastest ? 100 : 55 + 45 * (slowest - r.pace) / (slowest - fastest);
+    const d = document.createElement('div'); d.className = 'split';
+    d.innerHTML = `<span class="lab">${esc(r.lab)}</span><span class="sbar"><i style="width:${w.toFixed(0)}%"></i></span><span class="v">${fmtPace(r.pace)}</span>`;
+    box.appendChild(d);
+  });
+}
+$('#btnKeepGoing').onclick = () => { closeSheets(); resume(); };
+$('#btnSave').onclick = () => {
+  const runs = store.get(K.runs, []);
+  runs.unshift(toSaved(run));
+  while(runs.length > 60) runs.pop();
+  if(!store.set(K.runs, runs)){ toast('No queda espacio. Exporta el GPX y borra carreras antiguas en “Mis carreras”.', 6000); return; }
+  closeSheets(); endSession();
+  toast('Carrera guardada');
+};
+$('#btnGpxNow').onclick = () => exportGpx(toSaved(run));
+$('#btnDiscard').onclick = (e) => twoTap(e.currentTarget, 'Toca otra vez para descartar', () => { closeSheets(); endSession(); toast('Carrera descartada'); });
+
+/* ---------- historial ---------- */
+let viewing = null;
+function clearView(){ viewing = null; viewLayer.clearLayers(); $('#viewing').hidden = true; }
+$('#btnViewClose').onclick = () => { clearView(); if(fix){ setFollow(true); centerOn(fix.ll); } };
+function viewRun(r){
+  closeSheets(); clearView(); viewing = r.id; setFollow(false);
+  const all = [];
+  r.segs.forEach(s => { const c = s.map(p => [p[0], p[1]]); all.push(...c); L.polyline(c, { color: css('--accent'), weight:5, opacity:.9, lineCap:'round', lineJoin:'round', interactive:false }).addTo(viewLayer); });
+  if(all.length){
+    L.marker(all[0], { icon:L.divIcon({ className:'', html:'<span class="pin start">S</span>', iconSize:[26,26], iconAnchor:[13,13] }), interactive:false, keyboard:false }).addTo(viewLayer);
+    L.marker(all[all.length - 1], { icon:L.divIcon({ className:'', html:'<span class="pin end">M</span>', iconSize:[26,26], iconAnchor:[13,13] }), interactive:false, keyboard:false }).addTo(viewLayer);
+    fitCoords(all);
+  }
+  $('#viewingText').textContent = `${dateFmt.format(new Date(r.start))} · ${fmtKm(r.dist)} km`;
+  $('#viewing').hidden = false;
+}
+function renderHistory(){
+  const box = $('#runList'); box.innerHTML = '';
+  const runs = store.get(K.runs, []);
+  if(!runs.length){ box.innerHTML = '<p class="empty">Aún no hay carreras guardadas. Pulsa Empezar y, al terminar, guárdala: aparecerá aquí con su recorrido y sus parciales.</p>'; return; }
+  runs.forEach(r => {
+    const el = document.createElement('div'); el.className = 'item';
+    const pace = r.dist > 50 ? fmtPace((r.dur / 1000) / (r.dist / 1000)) : '–:––';
+    el.innerHTML = `<div class="body"><span class="t">${esc(dateFmt.format(new Date(r.start)))}</span><span class="s">${fmtDur(r.dur)} · ${pace} /km${r.route ? ' · ' + esc(r.route) : ''}</span></div>
+      <span class="k">${fmtKm(r.dist)}</span>
+      <div class="acts"><button class="chip v">Ver</button><button class="chip g">GPX</button><button class="chip del">Borrar</button></div>`;
+    el.querySelector('.v').onclick = () => viewRun(r);
+    el.querySelector('.g').onclick = () => exportGpx(r);
+    const del = el.querySelector('.del');
+    del.onclick = () => twoTap(del, '¿Seguro?', () => { store.set(K.runs, store.get(K.runs, []).filter(x => x.id !== r.id)); if(viewing === r.id) clearView(); renderHistory(); });
+    box.appendChild(el);
+  });
+}
+$('#btnHistory').onclick = () => { renderHistory(); showSheet('#sheetHistory'); };
+
+/* ---------- GPX ---------- */
+function gpxText(r){
+  const iso = (sec) => new Date(r.start + sec * 1000).toISOString();
+  const name = `Carrera ${dateFmt.format(new Date(r.start))}${r.route ? ' · ' + r.route : ''}`;
+  const segs = r.segs.map(s => '<trkseg>\n' + s.map(p => `<trkpt lat="${p[0]}" lon="${p[1]}"><time>${iso(p[2])}</time></trkpt>`).join('\n') + '\n</trkseg>').join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Kilometro Cero" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>${esc(name)}</name><time>${new Date(r.start).toISOString()}</time></metadata>
+<trk><name>${esc(name)}</name><type>running</type>
+${segs}
+</trk>
+</gpx>`;
+}
+function exportGpx(r){
+  if(!r.segs.some(s => s.length > 1)){ toast('Esta carrera no tiene recorrido GPS que exportar.'); return; }
+  const d = new Date(r.start);
+  const fname = `carrera-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.gpx`;
+  const text = gpxText(r);
+  try{
+    const file = new File([text], fname, { type:'application/gpx+xml' });
+    if(navigator.canShare && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file], title: fname }).catch(() => {});
+      return;
+    }
+  }catch(e){}
+  const url = URL.createObjectURL(new Blob([text], { type:'application/gpx+xml' }));
+  const a = document.createElement('a'); a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+/* ---------- arranque ---------- */
+async function restoreRoute(){
+  if(!prefs.routeId) return;
+  const custom = store.get(K.routes, []).find(r => r.id === prefs.routeId);
+  if(custom){ setActiveRoute({ id:custom.id, name:custom.name, coords:custom.coords }); return; }
+  const p = PRESETS.find(p => p.id === prefs.routeId);
+  if(p){ const r = await resolveRoute(p, true); setActiveRoute(r); render(); }
+}
+function recover(){
+  const cur = store.get(K.cur, null);
+  if(!cur || !cur.status || cur.status === 'idle' || !Array.isArray(cur.segs)) return;
+  run = Object.assign(newRun(), cur);
+  drawTrack();
+  const el = elapsed();
+  $('#recText').textContent = `Tienes una carrera del ${dateFmt.format(new Date(run.startWall))} con ${fmtKm(run.distance)} km y ${fmtDur(el)} ${run.status === 'running' ? 'que seguía grabando' : 'en pausa'}.`;
+  showSheet('#sheetRecover', true);
+}
+$('#btnRecContinue').onclick = () => {
+  closeSheets();
+  if(run.status === 'running') requestWake();
+  startWatch(); render(); saveNow();
+};
+$('#btnRecFinish').onclick = () => {
+  if(run.status === 'running'){
+    const segs = run.segs.filter(s => s.length), lastSeg = segs[segs.length - 1];
+    const lastT = lastSeg ? lastSeg[lastSeg.length - 1][2] : run.resumeAt;
+    run.accMs += Math.max(0, Math.max(lastT, run.resumeAt) - run.resumeAt);
+    run.status = 'paused';
+  }
+  saveNow(); render(); openSummary();
+};
+$('#btnRecDiscard').onclick = (e) => twoTap(e.currentTarget, 'Toca otra vez para descartar', () => { closeSheets(); endSession(); });
+
+render();
+startWatch();
+restoreRoute();
+recover();
+})();
+</script>
+</body>
+</html>
