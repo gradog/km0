@@ -68,6 +68,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--loc);outline-of
 #map{position:fixed;inset:0;z-index:0;background:var(--paper)}
 .leaflet-container{background:var(--paper);font-family:var(--f-ui)}
 .leaflet-top{top:calc(var(--top-h) + 4px)}
+body.dark-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.6)}
 .leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--muted)!important;font-size:10px;border-radius:6px 0 0 6px}
 .leaflet-control-attribution a{color:var(--muted)!important}
 
@@ -462,12 +463,11 @@ const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && darkMQ.matches);
 let tiles = null;
 function setTiles(){
-  const url = isDark()
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-  if(tiles) map.removeLayer(tiles);
-  tiles = L.tileLayer(url, { subdomains:'abcd', maxZoom:20,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' }).addTo(map);
+  /* Mapa de OpenStreetMap: no necesita clave. En modo oscuro se oscurece con un filtro. */
+  document.body.classList.toggle('dark-map', isDark());
+  if(tiles) return;
+  tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
 }
 setTiles();
 
