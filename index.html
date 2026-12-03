@@ -130,6 +130,10 @@ body.dark-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(
 .routebar .rname{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .routebar .rinfo{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:600;font-size:17px;white-space:nowrap}
 .routebar .rinfo.off{color:var(--bad)}
+.routebar .link{justify-self:start;margin-top:2px}
+.toggle.here{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-weight:600}
+.toggle.here small{grid-column:2;font-weight:400;font-size:13px;color:var(--muted)}
+.pin.via{background:var(--route);color:var(--surface)}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--route);border-radius:3px;transition:width .4s}
 .panel.compact .stats,.panel.compact .routebar{display:none}
@@ -148,7 +152,7 @@ body.dark-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(
 
 /* Hojas (rutas, historial, resumen, ayuda) */
 .scrim{position:fixed;inset:0;z-index:800;background:rgba(10,12,16,.45)}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:810;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:var(--shadow);max-height:84vh;overflow:auto;-webkit-overflow-scrolling:touch;
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:810;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:var(--shadow);max-height:84vh;overflow-y:auto;overflow-x:hidden;grid-template-columns:minmax(0,1fr);-webkit-overflow-scrolling:touch;
   padding-top:16px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px;-webkit-user-select:text;user-select:text}
 @media (min-width:720px){.sheet{left:50%;right:auto;width:520px;transform:translateX(-50%);bottom:16px;border-radius:22px}}
@@ -169,6 +173,29 @@ body.dark-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(
 .chip.del{color:var(--bad)}
 .chip.confirm{background:var(--bad);color:#fff}
 .empty{color:var(--muted);padding:6px 2px;max-width:60ch}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface-2);border-radius:12px}
+.seg button{height:38px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:15px;color:var(--muted)}
+.seg button span{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:600;margin-left:4px;opacity:.8}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pane{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.searchbox{display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface)}
+.searchbox:focus-within{border-color:var(--loc)}
+.searchbox svg{width:18px;height:18px;color:var(--muted);flex:none}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;outline:none;height:100%}
+.frow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px;min-width:0}
+.frow::-webkit-scrollbar{display:none}
+.frow button{flex:none;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap}
+.frow button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.frow button:disabled{opacity:.4}
+.more,.link{justify-self:start;border:0;background:none;padding:2px 0;color:var(--loc);font-weight:600;font-size:14px}
+.resbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.item.route{align-items:flex-start}
+.item.route .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--surface);color:var(--muted)}
+.tag.h-cuestas{color:var(--bad)} .tag.h-ondulado{color:var(--warn)} .tag.h-llano{color:var(--good)}
+.item.route .side{display:grid;justify-items:end;gap:6px;flex:none}
+.item.route .near{font-size:12px;color:var(--muted);white-space:nowrap}
 .note{font-size:13px;color:var(--muted);max-width:62ch;margin:0}
 .help{margin:0;padding-left:18px;display:grid;gap:10px;max-width:62ch}
 .help b{font-weight:600}
@@ -266,6 +293,7 @@ body.recording .me-dot::after{content:"";position:absolute;inset:-9px;border-rad
   <div class="routebar" id="routeBar" hidden>
     <div class="row"><span class="rname" id="rName"></span><span class="rinfo" id="rInfo"></span></div>
     <div class="bar"><i id="rBar"></i></div>
+    <button class="link" id="rExt" hidden>Ir y volver desde mi posición</button>
   </div>
   <div class="controls">
     <button class="btn primary" id="btnStart">
@@ -309,15 +337,38 @@ body.recording .me-dot::after{content:"";position:absolute;inset:-9px;border-rad
 
 <section class="sheet" id="sheetRoutes" hidden role="dialog" aria-labelledby="hRoutes">
   <header><h2 id="hRoutes">Rutas</h2><button class="close" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-  <h3>Clásicas de Madrid</h3>
-  <div class="list" id="presetList"></div>
-  <h3>Mis rutas</h3>
-  <div class="list" id="customList"></div>
-  <div class="actions">
-    <button class="btn dark sm" id="btnPlan">Crear ruta en el mapa</button>
-    <button class="btn soft sm" id="btnClearRoute" hidden>Quitar ruta del mapa</button>
+  <div class="seg" role="tablist">
+    <button role="tab" id="tabMadrid" aria-selected="true">Madrid <span id="catCount">50</span></button>
+    <button role="tab" id="tabMine" aria-selected="false">Mis rutas <span id="mineCount">0</span></button>
   </div>
-  <p class="note">Las rutas se trazan sobre los caminos peatonales de OpenStreetMap. Échales un vistazo antes de salir.</p>
+  <label class="toggle here"><input type="checkbox" id="fHere"> Ir y volver desde mi posición <small>Añade el tramo hasta la salida y la vuelta al final</small></label>
+  <div id="paneMadrid" class="pane">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="fQ" type="search" placeholder="Buscar: Retiro, Casa de Campo, río…" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="frow" data-f="dist" aria-label="Distancia">
+      <button data-v="">Cualquier km</button><button data-v="a">5–8</button><button data-v="b">8–12</button><button data-v="c">12–16</button><button data-v="d">16–21</button>
+    </div>
+    <div class="frow" data-f="zone" aria-label="Zona">
+      <button data-v="">Todas las zonas</button>
+    </div>
+    <button class="more" id="fMore" aria-expanded="false">Más filtros</button>
+    <div id="fExtra" hidden>
+      <div class="frow" data-f="type" aria-label="Tipo"><button data-v="">Cualquier tipo</button><button data-v="circular">Circular</button><button data-v="idavuelta">Ida y vuelta</button><button data-v="lineal">Lineal</button></div>
+      <div class="frow" data-f="surf" aria-label="Terreno"><button data-v="">Cualquier suelo</button><button data-v="asfalto">Asfalto</button><button data-v="tierra">Tierra</button><button data-v="mixto">Mixto</button></div>
+      <div class="frow" data-f="hills" aria-label="Desnivel"><button data-v="">Cualquier desnivel</button><button data-v="llano">Llano</button><button data-v="ondulado">Ondulado</button><button data-v="cuestas">Cuestas</button></div>
+      <div class="frow" data-f="sort" aria-label="Ordenar"><button data-v="km">Más cortas primero</button><button data-v="kmd">Más largas primero</button><button data-v="near">Cerca de mí</button></div>
+    </div>
+    <div class="resbar"><span id="fCount"></span><button class="link" id="fClear" hidden>Quitar filtros</button></div>
+    <div class="list" id="presetList"></div>
+  </div>
+  <div id="paneMine" class="pane" hidden>
+    <div class="list" id="customList"></div>
+    <button class="btn dark sm" id="btnPlan">Crear ruta en el mapa</button>
+  </div>
+  <button class="btn soft sm" id="btnClearRoute" hidden>Quitar ruta del mapa</button>
+  <p class="note">Rutas seleccionadas de guías públicas de running y trazadas sobre los caminos peatonales de OpenStreetMap. Revísalas en el mapa antes de salir.</p>
 </section>
 
 <section class="sheet" id="sheetHistory" hidden role="dialog" aria-labelledby="hHistory">
@@ -384,7 +435,7 @@ body.recording .me-dot::after{content:"";position:absolute;inset:-9px;border-rad
 
 /* ---------- utilidades ---------- */
 const $ = (s) => document.querySelector(s);
-const K = { runs:'km0.runs', cur:'km0.current', routes:'km0.routes', cache:'km0.routecache.v1', prefs:'km0.prefs' };
+const K = { runs:'km0.runs', cur:'km0.current', routes:'km0.routes', cache:'km0.routecache.v2', prefs:'km0.prefs' };
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } },
@@ -436,15 +487,65 @@ function toast(msg, ms=3800){
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms);
 }
 
-/* ---------- rutas clásicas (puntos de paso; el trazado se ajusta a caminos reales) ---------- */
-const PRESETS = [
-  { id:'retiro', name:'Vuelta al Retiro', sub:'Retiro · circuito por el interior del parque',
-    wps:[[40.4196,-3.6870],[40.4207,-3.6824],[40.4211,-3.6780],[40.4176,-3.6773],[40.4147,-3.6775],[40.4112,-3.6790],[40.4095,-3.6824],[40.4098,-3.6866],[40.4130,-3.6874],[40.4163,-3.6873],[40.4196,-3.6870]] },
-  { id:'madridrio', name:'Madrid Río', sub:'Puente del Rey – Matadero · ida y vuelta', outAndBack:true,
-    wps:[[40.4206,-3.7226],[40.4142,-3.7200],[40.3997,-3.7149],[40.3921,-3.6980]] },
-  { id:'debod', name:'Debod y Parque del Oeste', sub:'Moncloa-Argüelles · circuito con cuestas',
-    wps:[[40.4240,-3.7178],[40.4268,-3.7172],[40.4300,-3.7190],[40.4322,-3.7212],[40.4288,-3.7228],[40.4262,-3.7212],[40.4240,-3.7178]] }
-];
+/* ---------- catálogo de rutas de Madrid (puntos de paso; el trazado se ajusta a caminos reales al cargarla) ----------
+   Seleccionadas a partir de guías públicas (esMadrid, Rutas Verdes del Consorcio de Transportes, komoot, correrjuntos, Great Runs).
+   km = distancia comprobada sobre la red peatonal de OpenStreetMap. */
+const CATALOG = [{"id":"retiro-5k","name":"Retiro 5K","zone":"Centro","area":"Retiro","type":"circular","surf":"mixto","hills":"llano","km":5.3,"wps":[[40.42,-3.6887],[40.4197,-3.6873],[40.421,-3.6795],[40.415,-3.6783],[40.409,-3.6795],[40.4087,-3.688],[40.414,-3.6893],[40.4197,-3.6873],[40.42,-3.6887]],"desc":"La vuelta de siempre por los paseos interiores: Puerta de la Independencia, Menéndez Pelayo, Ángel Caído y Alfonso XII."},
+{"id":"retiro-10k","name":"Retiro 10K","zone":"Centro","area":"Retiro","type":"circular","surf":"mixto","hills":"llano","km":9.9,"wps":[[40.4197,-3.6873],[40.421,-3.6795],[40.415,-3.6783],[40.409,-3.6795],[40.4087,-3.688],[40.414,-3.6893],[40.4197,-3.6873]],"desc":"Dos vueltas al circuito interior del Retiro.","laps":2},
+{"id":"retiro-15k","name":"Retiro 15K","zone":"Centro","area":"Retiro","type":"circular","surf":"mixto","hills":"llano","km":14.8,"wps":[[40.4197,-3.6873],[40.421,-3.6795],[40.415,-3.6783],[40.409,-3.6795],[40.4087,-3.688],[40.414,-3.6893],[40.4197,-3.6873]],"desc":"Tres vueltas al Retiro: tirada media sin salir del parque.","laps":3},
+{"id":"retiro-20k","name":"Retiro 20K","zone":"Centro","area":"Retiro","type":"circular","surf":"mixto","hills":"llano","km":19.8,"wps":[[40.4197,-3.6873],[40.421,-3.6795],[40.415,-3.6783],[40.409,-3.6795],[40.4087,-3.688],[40.414,-3.6893],[40.4197,-3.6873]],"desc":"Cuatro vueltas al Retiro. Fuentes y aseos en la Rosaleda y junto al Estanque.","laps":4},
+{"id":"retiro-berro","name":"Retiro y Fuente del Berro","zone":"Centro","area":"Retiro · Salamanca","type":"circular","surf":"mixto","hills":"ondulado","km":7.5,"wps":[[40.4197,-3.6873],[40.4212,-3.679],[40.424,-3.67],[40.4262,-3.6672],[40.4222,-3.6668],[40.415,-3.6783],[40.4087,-3.688],[40.4197,-3.6873]],"desc":"Sales del Retiro por O’Donnell, pasas por la Quinta de la Fuente del Berro y vuelves por Menéndez Pelayo."},
+{"id":"monumental","name":"Ruta monumental","zone":"Centro","area":"Centro","type":"circular","surf":"asfalto","hills":"ondulado","km":5.6,"wps":[[40.4153,-3.6942],[40.4193,-3.6931],[40.42,-3.7055],[40.4235,-3.7122],[40.4175,-3.714],[40.4155,-3.7074],[40.4169,-3.7035],[40.4153,-3.6942]],"desc":"Prado, Cibeles, Gran Vía, Plaza de España, Palacio Real, Plaza Mayor y Sol. Mejor muy temprano."},
+{"id":"prado-retiro","name":"Paseo del Prado y Retiro","zone":"Centro","area":"Centro · Retiro","type":"circular","surf":"mixto","hills":"llano","km":6.3,"wps":[[40.4193,-3.6931],[40.4153,-3.6942],[40.4088,-3.6925],[40.4087,-3.688],[40.409,-3.6795],[40.415,-3.6783],[40.421,-3.6795],[40.42,-3.6887],[40.4193,-3.6931]],"desc":"Cibeles, Neptuno y Atocha por el Prado, y vuelta por el perímetro del Retiro."},
+{"id":"salamanca","name":"Retiro, Príncipe de Vergara y Castellana","zone":"Centro","area":"Salamanca","type":"circular","surf":"asfalto","hills":"ondulado","km":7.0,"wps":[[40.42,-3.6887],[40.421,-3.6795],[40.438,-3.678],[40.437,-3.691],[40.425,-3.6905],[40.42,-3.6887]],"desc":"Bordeas el Retiro, subes por Príncipe de Vergara hasta Avenida de América y bajas por la Castellana hasta Colón."},
+{"id":"retiro-salamanca","name":"Retiro y Salamanca 12K","zone":"Centro","area":"Retiro · Salamanca","type":"circular","surf":"mixto","hills":"ondulado","km":11.9,"wps":[[40.4197,-3.6873],[40.421,-3.6795],[40.415,-3.6783],[40.409,-3.6795],[40.4087,-3.688],[40.414,-3.6893],[40.42,-3.6887],[40.421,-3.6795],[40.438,-3.678],[40.437,-3.691],[40.425,-3.6905],[40.42,-3.6887]],"desc":"Una vuelta al Retiro y luego el circuito de Salamanca por Príncipe de Vergara y Castellana."},
+{"id":"austrias-rio","name":"Austrias y Madrid Río","zone":"Centro","area":"Centro · Madrid Río","type":"circular","surf":"mixto","hills":"cuestas","km":6.9,"wps":[[40.4169,-3.7035],[40.4155,-3.7074],[40.4175,-3.714],[40.4143,-3.7212],[40.3997,-3.7149],[40.408,-3.711],[40.411,-3.708],[40.4169,-3.7035]],"desc":"Sol, Plaza Mayor y Palacio; bajas a Madrid Río, corres hasta el Puente de Toledo y subes por la calle Toledo."},
+{"id":"retiro-rio-sol","name":"Retiro, Madrid Río y Sol","zone":"Centro","area":"Retiro · Arganzuela · Centro","type":"circular","surf":"mixto","hills":"ondulado","km":11.4,"wps":[[40.42,-3.6887],[40.4088,-3.6925],[40.4,-3.6935],[40.3921,-3.698],[40.3997,-3.7149],[40.4143,-3.7212],[40.4175,-3.714],[40.4169,-3.7035],[40.42,-3.6887]],"desc":"Atocha y Delicias hasta Matadero, Madrid Río hasta el Puente de Segovia, y vuelta por Palacio, Sol y Alcalá."},
+{"id":"retiro-madridrio","name":"Del Retiro a Madrid Río","zone":"Centro","area":"Retiro · Arganzuela","type":"lineal","surf":"mixto","hills":"llano","km":8.5,"wps":[[40.42,-3.6887],[40.414,-3.6845],[40.4088,-3.6885],[40.4,-3.6935],[40.3921,-3.698],[40.3997,-3.7149],[40.4143,-3.7212]],"desc":"Cruzas el Retiro, bajas por Delicias hasta Matadero y subes por Madrid Río hasta el Puente de Segovia."},
+{"id":"castellana-8k","name":"Castellana: Cibeles – Bernabéu","zone":"Centro","area":"Castellana","type":"idavuelta","surf":"asfalto","hills":"ondulado","km":8.1,"wps":[[40.4193,-3.6931],[40.425,-3.6905],[40.437,-3.691],[40.446,-3.692],[40.4515,-3.6905]],"desc":"Recoletos y Castellana hasta el Bernabéu y vuelta. Sube suave a la ida; la vuelta es rápida."},
+{"id":"castellana","name":"Castellana: Cibeles – Plaza de Castilla","zone":"Centro","area":"Castellana","type":"idavuelta","surf":"asfalto","hills":"ondulado","km":12.2,"wps":[[40.4193,-3.6931],[40.425,-3.6905],[40.437,-3.691],[40.446,-3.692],[40.4515,-3.6905],[40.466,-3.689]],"desc":"Toda la Castellana hasta las Torres KIO y vuelta."},
+{"id":"castellana-torres","name":"Castellana hasta las Cuatro Torres","zone":"Norte","area":"Castellana","type":"idavuelta","surf":"asfalto","hills":"ondulado","km":15.1,"wps":[[40.4193,-3.6931],[40.425,-3.6905],[40.437,-3.691],[40.446,-3.692],[40.4515,-3.6905],[40.466,-3.689],[40.4775,-3.688]],"desc":"De Cibeles a los rascacielos del norte por la Castellana, y vuelta."},
+{"id":"media-urbana","name":"Media maratón urbana","zone":"Centro","area":"Retiro · Castellana · Moncloa · Madrid Río","type":"circular","surf":"asfalto","hills":"ondulado","km":19.6,"wps":[[40.42,-3.6887],[40.4193,-3.6931],[40.446,-3.692],[40.44,-3.705],[40.435,-3.719],[40.424,-3.7178],[40.4206,-3.7226],[40.3997,-3.7149],[40.3921,-3.698],[40.4088,-3.6925],[40.42,-3.6887]],"desc":"Castellana, Moncloa, Parque del Oeste y Madrid Río en una sola vuelta."},
+{"id":"madridrio-corto","name":"Madrid Río 6K","zone":"Madrid Río","area":"Madrid Río","type":"idavuelta","surf":"asfalto","hills":"llano","km":6.3,"wps":[[40.4143,-3.7212],[40.3997,-3.7149],[40.3962,-3.706]],"desc":"Puente de Segovia – Puente de Praga y vuelta. Para rodajes cortos."},
+{"id":"madridrio","name":"Madrid Río: Puente del Rey – Matadero","zone":"Madrid Río","area":"Madrid Río","type":"idavuelta","surf":"asfalto","hills":"llano","km":9.5,"wps":[[40.4206,-3.7226],[40.4143,-3.7212],[40.3997,-3.7149],[40.3921,-3.698]],"desc":"El clásico junto al Manzanares, llano y con fuentes. Ida hasta Matadero y vuelta."},
+{"id":"madridrio-10k","name":"Madrid Río 10K","zone":"Madrid Río","area":"Madrid Río","type":"idavuelta","surf":"asfalto","hills":"llano","km":10.6,"wps":[[40.429,-3.727],[40.4206,-3.7226],[40.4143,-3.7212],[40.3997,-3.7149],[40.3962,-3.706]],"desc":"Puente de los Franceses – Puente de Praga y vuelta."},
+{"id":"madridrio-completo","name":"Madrid Río completo","zone":"Madrid Río","area":"Madrid Río","type":"idavuelta","surf":"asfalto","hills":"llano","km":13.6,"wps":[[40.429,-3.727],[40.4206,-3.7226],[40.4143,-3.7212],[40.3997,-3.7149],[40.3921,-3.698],[40.388,-3.693]],"desc":"De punta a punta: del Puente de los Franceses al final del parque, y vuelta."},
+{"id":"caja-magica","name":"Madrid Río y Caja Mágica","zone":"Madrid Río","area":"Madrid Río · Parque Lineal","type":"idavuelta","surf":"asfalto","hills":"llano","km":11.7,"wps":[[40.3997,-3.7149],[40.3921,-3.698],[40.381,-3.691],[40.3696,-3.6849]],"desc":"Del Puente de Toledo bajas por Matadero y el Parque Lineal del Manzanares hasta la Caja Mágica."},
+{"id":"lineal-ida","name":"Madrid Río y Parque Lineal (solo ida)","zone":"Madrid Río","area":"Madrid Río · Parque Lineal","type":"lineal","surf":"mixto","hills":"llano","km":12.5,"wps":[[40.4206,-3.7226],[40.4143,-3.7212],[40.3997,-3.7149],[40.3921,-3.698],[40.381,-3.691],[40.3696,-3.6849],[40.358,-3.677],[40.348,-3.669]],"desc":"Río abajo de principio a fin: del Puente del Rey hasta más allá de la M-40."},
+{"id":"lineal-sur","name":"Parque Lineal del Manzanares","zone":"Sur","area":"Parque Lineal del Manzanares","type":"idavuelta","surf":"mixto","hills":"llano","km":15.5,"wps":[[40.3921,-3.698],[40.381,-3.691],[40.3696,-3.6849],[40.358,-3.677],[40.348,-3.669]],"desc":"Rodaje largo y tranquilo río abajo desde Matadero, pasando la Caja Mágica."},
+{"id":"rio-lineal-19k","name":"Madrid Río y Parque Lineal 19K","zone":"Madrid Río","area":"Madrid Río · Parque Lineal","type":"idavuelta","surf":"mixto","hills":"llano","km":19.3,"wps":[[40.3997,-3.7149],[40.3921,-3.698],[40.381,-3.691],[40.3696,-3.6849],[40.358,-3.677],[40.348,-3.669]],"desc":"Del Puente de Toledo hasta el final del Parque Lineal y vuelta. Llano para tiradas largas."},
+{"id":"parque-oeste","name":"Parque del Oeste y Debod","zone":"Moncloa","area":"Moncloa","type":"circular","surf":"mixto","hills":"cuestas","km":5.7,"wps":[[40.4235,-3.7122],[40.424,-3.7178],[40.43,-3.7185],[40.436,-3.723],[40.431,-3.7265],[40.4265,-3.724],[40.424,-3.7178],[40.4235,-3.7122]],"desc":"Desde Plaza de España: Templo de Debod, Rosaleda y la bajada al Paseo de la Florida. Hay cuestas."},
+{"id":"oeste-cu","name":"Parque del Oeste y Ciudad Universitaria","zone":"Moncloa","area":"Moncloa","type":"circular","surf":"mixto","hills":"cuestas","km":7.3,"wps":[[40.424,-3.7178],[40.43,-3.7185],[40.435,-3.719],[40.444,-3.7265],[40.441,-3.733],[40.431,-3.7265],[40.4265,-3.724],[40.424,-3.7178]],"desc":"Debod, Moncloa, Avenida Complutense y vuelta por el Parque del Oeste."},
+{"id":"ciudad-universitaria","name":"Ciudad Universitaria","zone":"Moncloa","area":"Moncloa","type":"circular","surf":"asfalto","hills":"ondulado","km":6.3,"wps":[[40.435,-3.719],[40.444,-3.7265],[40.4505,-3.73],[40.448,-3.736],[40.441,-3.733],[40.435,-3.719]],"desc":"Avenida Complutense y los paseos entre facultades. Poco tráfico los fines de semana."},
+{"id":"cu-dehesa","name":"Ciudad Universitaria y Dehesa de la Villa","zone":"Moncloa","area":"Moncloa · Tetuán","type":"circular","surf":"mixto","hills":"cuestas","km":9.9,"wps":[[40.435,-3.719],[40.444,-3.7265],[40.45,-3.723],[40.4592,-3.7147],[40.463,-3.719],[40.456,-3.723],[40.447,-3.729],[40.435,-3.719]],"desc":"Basada en la Ruta Verde 03 del Consorcio de Transportes: campus y pinares de la Dehesa."},
+{"id":"debod-casacampo-rio","name":"Debod, Casa de Campo y Madrid Río","zone":"Moncloa","area":"Moncloa · Casa de Campo","type":"circular","surf":"mixto","hills":"ondulado","km":8.6,"wps":[[40.424,-3.7178],[40.4206,-3.7226],[40.419,-3.733],[40.4185,-3.742],[40.412,-3.733],[40.4143,-3.7212],[40.4176,-3.714],[40.424,-3.7178]],"desc":"Templo de Debod, Lago de la Casa de Campo y vuelta por Madrid Río y el Palacio Real."},
+{"id":"oeste-garabitas","name":"Parque del Oeste y Cerro Garabitas","zone":"Moncloa","area":"Moncloa · Casa de Campo","type":"circular","surf":"mixto","hills":"cuestas","km":11.7,"wps":[[40.424,-3.7178],[40.43,-3.7185],[40.429,-3.727],[40.4305,-3.7535],[40.4185,-3.742],[40.419,-3.733],[40.4206,-3.7226],[40.424,-3.7178]],"desc":"Cruzas a la Casa de Campo, subes al Cerro Garabitas (vistas de Madrid) y vuelves por el Lago."},
+{"id":"dehesa","name":"Dehesa de la Villa","zone":"Norte","area":"Moncloa · Tetuán","type":"circular","surf":"tierra","hills":"cuestas","km":7.4,"wps":[[40.4545,-3.7105],[40.4592,-3.7147],[40.464,-3.718],[40.46,-3.7215],[40.4545,-3.7105]],"desc":"Pinar con caminos de tierra y repechos. Dos vueltas al circuito.","laps":2},
+{"id":"dehesa-11k","name":"Dehesa de la Villa 11K","zone":"Norte","area":"Moncloa · Tetuán","type":"circular","surf":"tierra","hills":"cuestas","km":11.1,"wps":[[40.4545,-3.7105],[40.4592,-3.7147],[40.464,-3.718],[40.46,-3.7215],[40.4545,-3.7105]],"desc":"Tres vueltas a la Dehesa para sumar cuestas en tierra.","laps":3},
+{"id":"lago-puertarey","name":"Lago y Puerta del Rey","zone":"Casa de Campo","area":"Casa de Campo","type":"circular","surf":"mixto","hills":"llano","km":6.2,"wps":[[40.4206,-3.7226],[40.419,-3.733],[40.4185,-3.742],[40.4215,-3.74],[40.423,-3.73],[40.4206,-3.7226]],"desc":"Desde el Puente del Rey a la vuelta del Lago. Perfecta para empezar."},
+{"id":"garabitas","name":"Cerro Garabitas","zone":"Casa de Campo","area":"Casa de Campo","type":"circular","surf":"tierra","hills":"cuestas","km":6.1,"wps":[[40.419,-3.733],[40.425,-3.742],[40.4305,-3.7535],[40.4185,-3.742],[40.419,-3.733]],"desc":"Subida al Cerro Garabitas por pistas de tierra. Para trabajar cuestas."},
+{"id":"lago-batan","name":"Lago, Batán y Atracciones","zone":"Casa de Campo","area":"Casa de Campo","type":"circular","surf":"mixto","hills":"ondulado","km":8.2,"wps":[[40.419,-3.733],[40.4185,-3.742],[40.4069,-3.7459],[40.4115,-3.7505],[40.417,-3.747],[40.419,-3.733]],"desc":"Lago, Batán y la zona del Parque de Atracciones por caminos anchos."},
+{"id":"meaques","name":"Arroyo Meaques","zone":"Casa de Campo","area":"Casa de Campo","type":"idavuelta","surf":"tierra","hills":"ondulado","km":9.5,"wps":[[40.4069,-3.7459],[40.4075,-3.76],[40.408,-3.775]],"desc":"Basada en la Ruta Verde 06: remontas el arroyo Meaques entre encinas y vuelves."},
+{"id":"batan-zoo","name":"Batán, Zoo y Lago","zone":"Casa de Campo","area":"Casa de Campo","type":"circular","surf":"mixto","hills":"ondulado","km":10.1,"wps":[[40.4069,-3.7459],[40.4095,-3.762],[40.418,-3.76],[40.4185,-3.742],[40.419,-3.733],[40.413,-3.729],[40.4069,-3.7459]],"desc":"Vuelta media por el sur de la Casa de Campo: Batán, Zoo, encinares y el Lago."},
+{"id":"vuelta-casacampo","name":"Vuelta a la Casa de Campo","zone":"Casa de Campo","area":"Casa de Campo","type":"circular","surf":"tierra","hills":"cuestas","km":17.1,"wps":[[40.3975,-3.759],[40.404,-3.77],[40.418,-3.782],[40.433,-3.775],[40.4305,-3.7535],[40.426,-3.733],[40.419,-3.733],[40.4069,-3.7459],[40.3975,-3.759]],"desc":"Basada en la Ruta Verde 04: vuelta completa al parque por sus pistas, desde el metro Casa de Campo."},
+{"id":"casacampo-18k","name":"Casa de Campo 18K desde Madrid Río","zone":"Casa de Campo","area":"Casa de Campo · Madrid Río","type":"circular","surf":"tierra","hills":"cuestas","km":17.7,"wps":[[40.4206,-3.7226],[40.426,-3.733],[40.4305,-3.7535],[40.433,-3.775],[40.418,-3.782],[40.404,-3.77],[40.4069,-3.7459],[40.413,-3.729],[40.4143,-3.7212],[40.4206,-3.7226]],"desc":"Vuelta grande a la Casa de Campo saliendo del Puente del Rey y volviendo por Madrid Río."},
+{"id":"gran-oeste","name":"Gran vuelta del Oeste","zone":"Casa de Campo","area":"Moncloa · Casa de Campo · Madrid Río","type":"circular","surf":"mixto","hills":"cuestas","km":19.6,"wps":[[40.424,-3.7178],[40.429,-3.727],[40.4305,-3.7535],[40.4095,-3.762],[40.4069,-3.7459],[40.413,-3.729],[40.4143,-3.7212],[40.3997,-3.7149],[40.4143,-3.7212],[40.4206,-3.7226],[40.424,-3.7178]],"desc":"Debod, Garabitas, Zoo, Batán y Madrid Río. Tirada larga con de todo."},
+{"id":"canal-santander","name":"Canal de Isabel II y Parque Santander","zone":"Norte","area":"Chamberí","type":"circular","surf":"asfalto","hills":"llano","km":6.9,"wps":[[40.4385,-3.704],[40.4415,-3.7055],[40.4465,-3.7075],[40.447,-3.702],[40.443,-3.7],[40.4385,-3.704]],"desc":"Parque del Tercer Depósito y Parque Santander, con fuentes. Dos vueltas.","laps":2},
+{"id":"senda-pardo","name":"Senda del Manzanares hasta El Pardo","zone":"Norte","area":"Fuencarral · El Pardo","type":"idavuelta","surf":"tierra","hills":"ondulado","km":18.1,"wps":[[40.47,-3.756],[40.518,-3.774]],"desc":"Del Puente de San Fernando río arriba hasta el pueblo de El Pardo, entre encinas, y vuelta."},
+{"id":"valdebebas","name":"Parque Felipe VI (Valdebebas)","zone":"Norte","area":"Hortaleza","type":"circular","surf":"mixto","hills":"ondulado","km":6.5,"wps":[[40.485,-3.628],[40.492,-3.62],[40.488,-3.61],[40.48,-3.618],[40.485,-3.628]],"desc":"El parque forestal más grande de Madrid: caminos amplios y muy poca gente."},
+{"id":"valdebebas-13k","name":"Valdebebas 13K","zone":"Norte","area":"Hortaleza","type":"circular","surf":"mixto","hills":"ondulado","km":12.9,"wps":[[40.485,-3.628],[40.492,-3.62],[40.488,-3.61],[40.48,-3.618],[40.485,-3.628]],"desc":"Dos vueltas al Parque Forestal Felipe VI.","laps":2},
+{"id":"jc1","name":"Juan Carlos I: una vuelta","zone":"Este","area":"Barajas","type":"circular","surf":"asfalto","hills":"llano","km":6.5,"wps":[[40.4645,-3.615],[40.47,-3.609],[40.4655,-3.6025],[40.4595,-3.608],[40.4645,-3.615]],"desc":"Anillo del parque entre esculturas, olivos y el lago."},
+{"id":"jc1-13k","name":"Juan Carlos I: dos vueltas","zone":"Este","area":"Barajas","type":"circular","surf":"asfalto","hills":"llano","km":13.0,"wps":[[40.4645,-3.615],[40.47,-3.609],[40.4655,-3.6025],[40.4595,-3.608],[40.4645,-3.615]],"desc":"Dos vueltas al anillo del Parque Juan Carlos I.","laps":2},
+{"id":"jc1-20k","name":"Juan Carlos I: tres vueltas","zone":"Este","area":"Barajas","type":"circular","surf":"asfalto","hills":"llano","km":19.5,"wps":[[40.4645,-3.615],[40.47,-3.609],[40.4655,-3.6025],[40.4595,-3.608],[40.4645,-3.615]],"desc":"Tres vueltas al anillo: llano, ancho y sin semáforos.","laps":3},
+{"id":"odonnell","name":"Cuña Verde de O’Donnell","zone":"Este","area":"Moratalaz · San Blas","type":"idavuelta","surf":"mixto","hills":"ondulado","km":8.4,"wps":[[40.421,-3.65],[40.4195,-3.638],[40.418,-3.626],[40.417,-3.615]],"desc":"Corredor verde entre Moratalaz y San Blas, ida y vuelta."},
+{"id":"tio-pio","name":"Cerro del Tío Pío","zone":"Sur","area":"Puente de Vallecas","type":"circular","surf":"tierra","hills":"cuestas","km":7.7,"wps":[[40.3965,-3.6505],[40.399,-3.645],[40.394,-3.642],[40.39,-3.648],[40.394,-3.654],[40.3965,-3.6505]],"desc":"Las “Siete Tetas”: cuestas cortas y vistas del skyline. Dos vueltas.","laps":2},
+{"id":"tio-pio-12k","name":"Cerro del Tío Pío 12K","zone":"Sur","area":"Puente de Vallecas","type":"circular","surf":"tierra","hills":"cuestas","km":11.6,"wps":[[40.3965,-3.6505],[40.399,-3.645],[40.394,-3.642],[40.39,-3.648],[40.394,-3.654],[40.3965,-3.6505]],"desc":"Tres vueltas al cerro para sesión de cuestas.","laps":3}];
+
+const ZONES = ['Centro','Madrid Río','Moncloa','Casa de Campo','Norte','Este','Sur'];
+const TYPE_L = { circular:'Circular', idavuelta:'Ida y vuelta', lineal:'Lineal' };
+const SURF_L = { asfalto:'Asfalto', tierra:'Tierra', mixto:'Mixto' };
+const HILLS_L = { llano:'Llano', ondulado:'Ondulado', cuestas:'Cuestas' };
+const DIST_R = { 'a':[5,8], 'b':[8,12], 'c':[12,16], 'd':[16,21.5] };
 
 async function osrm(wps){
   const q = wps.map(p => `${p[1].toFixed(6)},${p[0].toFixed(6)}`).join(';');
@@ -523,7 +624,7 @@ function fitCoords(coords){
 
 /* ---------- estado ---------- */
 const MAX_ACC = 35;          // metros: por encima no se usa el punto
-const prefs = Object.assign({ voice:true, routeId:null, snap:true, compact:false }, store.get(K.prefs, {}));
+const prefs = Object.assign({ voice:true, routeId:null, snap:true, compact:false, fromHere:false, ext:null }, store.get(K.prefs, {}));
 const savePrefs = () => store.set(K.prefs, prefs);
 
 const newRun = () => ({ status:'idle', startWall:0, accMs:0, resumeAt:0, segs:[], distance:0, splits:[], routeName:null });
@@ -686,40 +787,85 @@ function toSaved(r){
 function endSession(){ run = newRun(); store.del(K.cur); releaseWake(); drawTrack(); render(); }
 
 /* ---------- ruta activa ---------- */
+const pin = (ll, cls, txt) => L.marker(ll, { icon:L.divIcon({ className:'', html:`<span class="pin ${cls}">${txt}</span>`, iconSize:[26,26], iconAnchor:[13,13] }), interactive:false, keyboard:false }).addTo(routeLayer);
 function drawRoute(){
   routeLayer.clearLayers(); routePoly = null;
   if(!activeRoute) return;
-  const c = activeRoute.coords;
-  routePoly = L.polyline(c, { color: css('--route'), weight:7, opacity:.5, lineCap:'round', lineJoin:'round', dashArray: activeRoute.approx ? '2 10' : null, interactive:false }).addTo(routeLayer);
-  const startPt = c[0], endPt = c[c.length - 1];
-  const loop = hav(startPt, endPt) < 60;
-  L.marker(startPt, { icon:L.divIcon({ className:'', html:'<span class="pin start">S</span>', iconSize:[26,26], iconAnchor:[13,13] }), interactive:false, keyboard:false }).addTo(routeLayer);
-  if(!loop) L.marker(endPt, { icon:L.divIcon({ className:'', html:'<span class="pin end">M</span>', iconSize:[26,26], iconAnchor:[13,13] }), interactive:false, keyboard:false }).addTo(routeLayer);
+  const r = activeRoute, base = r.base;
+  routePoly = L.polyline(base, { color: css('--route'), weight:7, opacity:.5, lineCap:'round', lineJoin:'round', dashArray: r.approx ? '2 10' : null, interactive:false }).addTo(routeLayer);
+  if(r.legA){
+    [r.legA, r.legB].forEach(l => L.polyline(l, { color: css('--route'), weight:5, opacity:.45, dashArray:'1 9', lineCap:'round', interactive:false }).addTo(routeLayer));
+    pin(r.legA[0], 'start', 'S');
+    pin(base[0], 'via', 'R');
+    if(hav(base[0], base[base.length - 1]) >= 60) pin(base[base.length - 1], 'via', 'F');
+    return;
+  }
+  const startPt = base[0], endPt = base[base.length - 1];
+  pin(startPt, 'start', 'S');
+  if(hav(startPt, endPt) >= 60) pin(endPt, 'end', 'M');
+}
+function composeRoute(r){
+  if(!r.base) r.base = r.coords;
+  r.coords = r.legA ? r.legA.concat(r.base.slice(1), r.legB.slice(1)) : r.base;
+  r.cum = cumul(r.coords); r.total = r.cum[r.cum.length - 1];
+  r.extLen = r.legA ? pathLen(r.legA) + pathLen(r.legB) : 0;
 }
 function setActiveRoute(r){
   activeRoute = r;
   if(run.status !== 'idle') run.routeName = r ? r.name : null;
-  if(r){ r.cum = cumul(r.coords); r.total = r.cum[r.cum.length - 1]; }
+  if(r) composeRoute(r);
   routeIdx = 0;
-  prefs.routeId = r ? r.id : null; savePrefs();
+  prefs.routeId = r ? r.id : null;
+  prefs.ext = (r && r.legA) ? { id:r.id, a:r.legA, b:r.legB } : null;
+  savePrefs();
   drawRoute(); renderRouteBar();
   $('#btnFit').hidden = !r;
   if(r && fix) updateRouteProgress(fix.ll);
 }
+async function legBetween(a, b){
+  try{ return { c: await osrm([a, b]), ok:true }; }
+  catch(e){ return { c:[[r6(a[0]), r6(a[1])], [r6(b[0]), r6(b[1])]], ok:false }; }
+}
+async function extendFromHere(r, quiet){
+  if(!r) return false;
+  if(run.status !== 'idle'){ if(!quiet) toast('Solo se puede cambiar antes de empezar la carrera.'); return false; }
+  if(!fix){ if(!quiet) toast('Todavía no tengo tu posición. Espera a que el GPS te encuentre.'); return false; }
+  const base = r.base || r.coords, origin = fix.ll;
+  const s0 = base[0], s1 = base[base.length - 1];
+  if(hav(origin, s0) < 40 && hav(origin, s1) < 40){ if(!quiet) toast('Ya estás en la salida de la ruta.'); return false; }
+  if(!quiet) toast('Calculando el tramo desde tu posición…', 2500);
+  const A = await legBetween(origin, s0);
+  const B = hav(s0, s1) < 60 ? { c: A.c.slice().reverse(), ok:A.ok } : await legBetween(s1, origin);
+  if(activeRoute !== r) return false;
+  r.base = base; r.legA = A.c; r.legB = B.c;
+  setActiveRoute(r);
+  if(!quiet) toast(`Añadidos ${fmtKm(r.extLen, 1)} km de ida y vuelta. Total: ${fmtKm(r.total, 1)} km` + ((A.ok && B.ok) ? '' : ' (tramo aproximado)'), 4500);
+  return true;
+}
+function removeExtension(r){
+  if(!r || !r.legA) return;
+  if(run.status !== 'idle'){ toast('Solo se puede cambiar antes de empezar la carrera.'); return; }
+  r.legA = r.legB = null; setActiveRoute(r);
+  toast(`Ruta sin el tramo de acceso: ${fmtKm(r.total, 1)} km`, 2500);
+}
+function expandRoute(def, c){
+  if(def.type === 'idavuelta') c = c.concat(c.slice(0, -1).reverse());
+  const laps = def.laps || 1;
+  let out = c;
+  for(let i = 1; i < laps; i++) out = out.concat(c.slice(1));
+  return out;
+}
 async function resolveRoute(def, silent){
   if(def.coords) return { id:def.id, name:def.name, coords:def.coords, approx:!!def.approx };
   const cache = store.get(K.cache, {});
-  if(cache[def.id]) return { id:def.id, name:def.name, coords:cache[def.id], approx:false };
+  if(cache[def.id]) return { id:def.id, name:def.name, coords:expandRoute(def, cache[def.id]), approx:false };
   try{
-    let c = await osrm(def.wps);
-    if(def.outAndBack) c = c.concat(c.slice(0, -1).reverse());
+    const c = await osrm(def.wps);
     cache[def.id] = c; store.set(K.cache, cache);
-    return { id:def.id, name:def.name, coords:c, approx:false };
+    return { id:def.id, name:def.name, coords:expandRoute(def, c), approx:false };
   }catch(e){
     if(!silent) toast('No he podido trazar la ruta sobre caminos ahora mismo. Te muestro un trazado aproximado.', 5000);
-    let c = def.wps.slice();
-    if(def.outAndBack) c = c.concat(c.slice(0, -1).reverse());
-    return { id:def.id, name:def.name, coords:c, approx:true };
+    return { id:def.id, name:def.name, coords:expandRoute(def, def.wps.slice()), approx:true };
   }
 }
 async function chooseRoute(def){
@@ -728,7 +874,8 @@ async function chooseRoute(def){
   const r = await resolveRoute(def, false);
   setFollow(false);
   setActiveRoute(r);
-  fitCoords(r.coords);
+  if(prefs.fromHere && run.status === 'idle') await extendFromHere(r, false);
+  fitCoords(activeRoute ? activeRoute.coords : r.coords);
 }
 function updateRouteProgress(ll){
   const r = activeRoute; if(!r) return;
@@ -746,8 +893,11 @@ function renderRouteBar(){
   if(!activeRoute){ bar.hidden = true; return; }
   bar.hidden = false;
   const r = activeRoute, info = $('#rInfo');
-  $('#rName').textContent = r.name + (r.approx ? ' (aprox.)' : '');
+  $('#rName').textContent = r.name + (r.approx ? ' (aprox.)' : '') + (r.legA ? ' · desde aquí' : '');
   info.classList.remove('off');
+  const ext = $('#rExt');
+  ext.hidden = run.status !== 'idle' || (!r.legA && !fix);
+  ext.textContent = r.legA ? `Quitar ida y vuelta desde mi posición (${fmtKm(r.extLen, 1)} km)` : 'Ir y volver desde mi posición';
   if(run.status === 'idle'){
     info.textContent = `${fmtKm(r.total, 1)} km`;
     $('#rBar').style.width = '0%';
@@ -836,33 +986,112 @@ function twoTap(btn, label, action){
 }
 
 /* rutas */
-function routeItem(def, cachedLen, custom){
+function customItem(def){
   const el = document.createElement('div');
-  el.className = 'item' + (activeRoute && activeRoute.id === def.id ? ' active' : '');
-  const km = cachedLen ? `${fmtKm(cachedLen, 1)}` : '';
-  el.innerHTML = `<div class="body"><span class="t">${esc(def.name)}</span><span class="s">${esc(def.sub || 'Ruta propia')}</span></div>
-    ${km ? `<span class="k">${km}<small style="font-size:13px;color:var(--muted);margin-left:3px">km</small></span>` : ''}
-    <div class="acts"><button class="chip use">${activeRoute && activeRoute.id === def.id ? 'Ver' : 'Usar'}</button>${custom ? '<button class="chip del">Borrar</button>' : ''}</div>`;
-  el.querySelector('.use').onclick = () => chooseRoute(def);
-  if(custom){
-    const del = el.querySelector('.del');
-    del.onclick = () => twoTap(del, '¿Seguro?', () => {
-      const list = store.get(K.routes, []).filter(r => r.id !== def.id);
-      store.set(K.routes, list);
-      if(activeRoute && activeRoute.id === def.id) setActiveRoute(null), render();
-      renderRoutes();
-    });
-  }
+  const on = activeRoute && activeRoute.id === def.id;
+  el.className = 'item' + (on ? ' active' : '');
+  el.innerHTML = `<div class="body"><span class="t">${esc(def.name)}</span><span class="s">Ruta propia</span></div>
+    <span class="k">${fmtKm(pathLen(def.coords), 1)}<small style="font-size:13px;color:var(--muted);margin-left:3px">km</small></span>
+    <div class="acts"><button class="chip use">${on ? 'Ver' : 'Usar'}</button><button class="chip del">Borrar</button></div>`;
+  el.querySelector('.use').onclick = () => chooseRoute({ id:def.id, name:def.name, coords:def.coords });
+  const del = el.querySelector('.del');
+  del.onclick = () => twoTap(del, '¿Seguro?', () => {
+    store.set(K.routes, store.get(K.routes, []).filter(r => r.id !== def.id));
+    if(activeRoute && activeRoute.id === def.id){ setActiveRoute(null); render(); }
+    renderRoutes();
+  });
   return el;
 }
+function catalogItem(def, nearM){
+  const el = document.createElement('div');
+  const on = activeRoute && activeRoute.id === def.id;
+  el.className = 'item route' + (on ? ' active' : '');
+  el.innerHTML = `<div class="body">
+      <span class="t">${esc(def.name)}</span>
+      <span class="s">${esc(def.desc)}</span>
+      <span class="tags"><span class="tag">${esc(def.zone)}</span><span class="tag">${TYPE_L[def.type]}</span><span class="tag">${SURF_L[def.surf]}</span><span class="tag h-${def.hills}">${HILLS_L[def.hills]}</span></span>
+    </div>
+    <div class="side">
+      <span class="k">${fmtKm(def.km * 1000, 1)}<small style="font-size:13px;color:var(--muted);margin-left:3px">km</small></span>
+      ${nearM != null ? `<span class="near">a ${nearM < 1000 ? Math.round(nearM / 10) * 10 + ' m' : fmtKm(nearM, 1) + ' km'}</span>` : ''}
+      <button class="chip use">${on ? 'Ver' : 'Usar'}</button>
+    </div>`;
+  el.querySelector('.use').onclick = () => chooseRoute(def);
+  return el;
+}
+
+const F0 = { q:'', dist:'', zone:'', type:'', surf:'', hills:'', sort:'km' };
+const filt = Object.assign({}, F0, (store.get(K.prefs, {}) || {}).filters || {});
+let routesTab = 'madrid';
+const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+(function buildZoneChips(){
+  const row = document.querySelector('.frow[data-f="zone"]');
+  ZONES.forEach(z => { const b = document.createElement('button'); b.dataset.v = z; b.textContent = z; row.appendChild(b); });
+})();
+document.querySelectorAll('.frow').forEach(row => {
+  row.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b || b.disabled) return;
+    const f = row.dataset.f;
+    filt[f] = (filt[f] === b.dataset.v && f !== 'sort') ? '' : b.dataset.v;
+    saveFilters(); renderCatalog();
+  });
+});
+$('#fQ').value = filt.q;
+$('#fQ').addEventListener('input', e => { filt.q = e.target.value; saveFilters(); renderCatalog(); });
+$('#fMore').onclick = () => { const ex = $('#fExtra'); ex.hidden = !ex.hidden; $('#fMore').setAttribute('aria-expanded', String(!ex.hidden)); $('#fMore').textContent = ex.hidden ? 'Más filtros' : 'Menos filtros'; };
+$('#fClear').onclick = () => { Object.assign(filt, F0); $('#fQ').value = ''; saveFilters(); renderCatalog(); };
+function saveFilters(){ prefs.filters = filt; savePrefs(); }
+
+function setTab(t){
+  routesTab = t;
+  $('#tabMadrid').setAttribute('aria-selected', String(t === 'madrid'));
+  $('#tabMine').setAttribute('aria-selected', String(t === 'mine'));
+  $('#paneMadrid').hidden = t !== 'madrid';
+  $('#paneMine').hidden = t !== 'mine';
+}
+$('#tabMadrid').onclick = () => setTab('madrid');
+$('#tabMine').onclick = () => setTab('mine');
+
+function renderCatalog(){
+  document.querySelectorAll('.frow').forEach(row => {
+    const f = row.dataset.f;
+    row.querySelectorAll('button').forEach(b => {
+      b.setAttribute('aria-pressed', String((filt[f] || '') === b.dataset.v));
+      if(f === 'sort' && b.dataset.v === 'near') b.disabled = !fix;
+    });
+  });
+  if(filt.sort === 'near' && !fix) filt.sort = 'km';
+  const q = norm(filt.q.trim());
+  let list = CATALOG.filter(r => {
+    if(filt.dist){ const [lo, hi] = DIST_R[filt.dist]; if(r.km < lo || r.km >= hi) return false; }
+    if(filt.zone && r.zone !== filt.zone) return false;
+    if(filt.type && r.type !== filt.type) return false;
+    if(filt.surf && r.surf !== filt.surf) return false;
+    if(filt.hills && r.hills !== filt.hills) return false;
+    if(q && !norm(`${r.name} ${r.area} ${r.zone} ${r.desc}`).includes(q)) return false;
+    return true;
+  });
+  const near = (r) => fix ? hav(fix.ll, r.wps[0]) : null;
+  if(filt.sort === 'near' && fix) list.sort((a, b) => near(a) - near(b));
+  else if(filt.sort === 'kmd') list.sort((a, b) => b.km - a.km);
+  else list.sort((a, b) => a.km - b.km);
+  const box = $('#presetList'); box.innerHTML = '';
+  if(!list.length){ box.innerHTML = '<p class="empty">Ninguna ruta cumple estos filtros. Prueba a quitar alguno.</p>'; }
+  list.forEach(r => box.appendChild(catalogItem(r, near(r))));
+  $('#fCount').textContent = list.length === CATALOG.length ? `${list.length} rutas` : `${list.length} de ${CATALOG.length} rutas`;
+  $('#fClear').hidden = !(filt.q || filt.dist || filt.zone || filt.type || filt.surf || filt.hills);
+  const extraOn = !!(filt.type || filt.surf || filt.hills || filt.sort !== 'km');
+  if(extraOn && $('#fExtra').hidden){ $('#fExtra').hidden = false; $('#fMore').setAttribute('aria-expanded','true'); $('#fMore').textContent = 'Menos filtros'; }
+}
 function renderRoutes(){
-  const cache = store.get(K.cache, {});
-  const pl = $('#presetList'); pl.innerHTML = '';
-  PRESETS.forEach(p => pl.appendChild(routeItem(p, cache[p.id] ? pathLen(cache[p.id]) : null, false)));
+  $('#catCount').textContent = CATALOG.length;
+  renderCatalog();
   const cl = $('#customList'); cl.innerHTML = '';
   const custom = store.get(K.routes, []);
+  $('#mineCount').textContent = custom.length;
   if(!custom.length){ const e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Todavía no has creado ninguna. Toca “Crear ruta en el mapa” y marca los puntos por donde quieres pasar.'; cl.appendChild(e); }
-  custom.forEach(r => cl.appendChild(routeItem(r, pathLen(r.coords), true)));
+  custom.forEach(r => cl.appendChild(customItem(r)));
   $('#btnClearRoute').hidden = !activeRoute;
 }
 $('#btnRoutes').onclick = () => { renderRoutes(); showSheet('#sheetRoutes'); };
@@ -1041,13 +1270,20 @@ function exportGpx(r){
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
+/* ida y vuelta desde mi posición */
+$('#rExt').onclick = () => { if(!activeRoute) return; if(activeRoute.legA) removeExtension(activeRoute); else extendFromHere(activeRoute, false).then(ok => { if(ok){ setFollow(false); fitCoords(activeRoute.coords); } }); };
+$('#fHere').checked = !!prefs.fromHere;
+$('#fHere').onchange = (e) => { prefs.fromHere = e.target.checked; savePrefs(); };
+
 /* ---------- arranque ---------- */
 async function restoreRoute(){
   if(!prefs.routeId) return;
   const custom = store.get(K.routes, []).find(r => r.id === prefs.routeId);
-  if(custom){ setActiveRoute({ id:custom.id, name:custom.name, coords:custom.coords }); return; }
-  const p = PRESETS.find(p => p.id === prefs.routeId);
-  if(p){ const r = await resolveRoute(p, true); setActiveRoute(r); render(); }
+  const ext = prefs.ext;
+  const withExt = (r) => { if(ext && ext.id === r.id && Array.isArray(ext.a) && Array.isArray(ext.b)){ r.legA = ext.a; r.legB = ext.b; } return r; };
+  if(custom){ setActiveRoute(withExt({ id:custom.id, name:custom.name, coords:custom.coords })); return; }
+  const p = CATALOG.find(p => p.id === prefs.routeId);
+  if(p){ const r = await resolveRoute(p, true); setActiveRoute(withExt(r)); render(); }
 }
 function recover(){
   const cur = store.get(K.cur, null);
